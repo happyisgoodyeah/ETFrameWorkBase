@@ -1,0 +1,28 @@
+{
+    "name": "ET.Model",
+    "rootNamespace": "ET",
+    "references": [
+        "ET.Core",
+        "ET.MemoryPack",
+        "ET.SourceGeneratorAttribute",
+        "ET.YooAssets",
+        "GameBase",
+        "Unity.Mathematics",
+        "StartBase"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "INITED",
+        "IS_COMPILING || UNITY_EDITOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": true,
+    "optionalUnityReferences": [],
+    "additionalReferences": [],
+    "compilerOptions": ""
+}

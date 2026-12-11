@@ -1,0 +1,18 @@
+[
+  {
+    "groupId": "ButtonClick",
+    "AudioNames": [
+      "Audio_Click"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
+  }
+]

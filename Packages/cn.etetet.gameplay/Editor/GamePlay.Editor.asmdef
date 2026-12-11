@@ -1,0 +1,19 @@
+﻿{
+    "name": "GamePlay.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GamePlay",
+        "ET.Model"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": ["INITED"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

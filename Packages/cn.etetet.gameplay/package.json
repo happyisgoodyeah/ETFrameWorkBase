@@ -1,0 +1,21 @@
+{
+  "name": "cn.etetet.gameplay",
+  "displayName": "GamePlay",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "业务扩展包，承载项目专属玩法、界面与资源",
+  "author": {
+    "name": "behappy"
+  },
+  "repository": {},
+  "relatedPackages": {},
+  "dependencies": {
+    "cn.etetet.core": "3.0.3",
+    "cn.etetet.gamebase": "0.1.0",
+    "cn.etetet.startbase": "0.1.0",
+    "cn.etetet.yiuiframework": "3.1.4"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  }
+}
