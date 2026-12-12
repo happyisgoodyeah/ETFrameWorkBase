@@ -10,7 +10,11 @@
   "repository": {},
   "relatedPackages": {},
   "dependencies": {
-    "cn.etetet.core": "3.0.3"
+    "cn.etetet.core": "3.0.3",
+    "cn.etetet.loader": "3.0.1",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/@ET-Packages"

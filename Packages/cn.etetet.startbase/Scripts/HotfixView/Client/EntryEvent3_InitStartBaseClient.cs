@@ -38,6 +38,7 @@ namespace ET.Client
                 return;
             }
 
+            root.AddComponent<InputComponent>();
             //框架就绪，由安装的业务包自行响应
             await EventSystem.Instance.PublishAsync(root, new AppStartInitFinish());
         }
