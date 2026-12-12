@@ -7,7 +7,7 @@ namespace ET.Client
 {
     public static partial class InnPanelComponentSystem
     {
-        /// <summary>用所选建筑或事件的实际配置填充场所窗口</summary>
+        /// <summary>按建筑或事件配置显示槽位身份、卡牌要求和预计结算</summary>
         private static void DrawSite(InnPanelComponent self, GameProgressComponent game, ActionSite site)
         {
             var room = self.Room.Entity;
@@ -49,9 +49,9 @@ namespace ET.Client
                 long occupant = 0;
                 active?.Cards.TryGetValue(slotId, out occupant);
                 var requirements = new List<string> { def.Required ? "必填" : "可选" };
-                if (!string.IsNullOrEmpty(def.Tag)) requirements.Add(Term(def.Tag));
+                if (!string.IsNullOrEmpty(def.Tag)) requirements.Add(def.Tag);
                 foreach (var min in def.Minimums) requirements.Add(Attribute(min.Key) + " ≥ " + min.Value);
-                ShowSlot(self, room, site, index++, slotId, false, occupant, Term(def.Role), string.Join(" · ", requirements), locked);
+                ShowSlot(self, room, site, index++, slotId, false, occupant, def.Role, string.Join(" · ", requirements), locked);
             }
             var furniture = site.GetComponent<FurnitureComponent>();
             for (int i = 0; i < cfg.FurnitureSlots; ++i)
@@ -90,7 +90,8 @@ namespace ET.Client
                 foreach (int id in rule.Effects)
                 {
                     var e = InnEffectConfigCategory.Instance.DataMap[id];
-                    outcome.Add(e.Name + e.Amount.ToString("+#;-#;0") + (e.RequiredSlot == 0 ? "" : "（" + Term(InnSlotConfigCategory.Instance.DataMap[e.RequiredSlot].Role) + "）"));
+                    string condition = e.RequiredSlot == 0 ? "" : $"（{InnSlotConfigCategory.Instance.DataMap[e.RequiredSlot].Role}）";
+                    outcome.Add(e.Name + e.Amount.ToString("+#;-#;0") + condition);
                 }
             }
             room.u_ComPreview.text = (ready ? "预计结算　" : "基础效果　") + string.Join("　", outcome);

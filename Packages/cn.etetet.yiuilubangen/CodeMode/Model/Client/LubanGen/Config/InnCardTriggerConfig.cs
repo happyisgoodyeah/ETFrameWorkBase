@@ -18,6 +18,7 @@ namespace ET
         public InnCardTriggerConfig(ByteBuf _buf) 
         {
             Id = _buf.ReadInt();
+            CardId = _buf.ReadInt();
             ActionId = _buf.ReadInt();
             Role = _buf.ReadString();
             {int __n0 = _buf.ReadSize(); Effects = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Effects[__index0] = __e0;}}
@@ -34,6 +35,10 @@ namespace ET
         /// 编号
         /// </summary>
         public readonly int Id;
+        /// <summary>
+        /// 适用卡牌ID
+        /// </summary>
+        public readonly int CardId;
         /// <summary>
         /// 适用行动
         /// </summary>
@@ -59,6 +64,7 @@ namespace ET
         {
             return "{ "
             + "Id:" + Id + ","
+            + "CardId:" + CardId + ","
             + "ActionId:" + ActionId + ","
             + "Role:" + Role + ","
             + "Effects:" + Luban.StringUtil.CollectionToString(Effects) + ","

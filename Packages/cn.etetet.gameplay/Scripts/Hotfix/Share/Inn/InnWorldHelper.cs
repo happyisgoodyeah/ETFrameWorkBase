@@ -140,24 +140,41 @@ namespace ET
             return hand;
         }
 
-        /// <summary>发放本回合固定手牌，依人物编号顺序判定已结识人物来访</summary>
+        /// <summary>进入新回合时按发牌方案依次处理初始牌、固定牌、卡池与人物来访</summary>
         public static void BeginTurn(GameProgressComponent game)
         {
             var scenario = InnScenarioConfigCategory.Instance.DataMap[game.ScenarioId];
-            foreach (int cardId in scenario.DailyCards)
+            var deal = InnDealConfigCategory.Instance.DataMap[scenario.DealId];
+            if (game.TurnNumber == 1)
+            {
+                foreach (int cardId in deal.StartCards)
+                {
+                    GiveCard(game, cardId);
+                }
+            }
+            foreach (int cardId in deal.DailyCards)
             {
                 GiveCard(game, cardId);
             }
-
-            var pool = InnDrawConfigCategory.Instance;
-            var collection = game.GetComponent<CardCollectionComponent>();
-            for (int draw = 0; draw < scenario.DrawCount; ++draw)
+            foreach (int poolId in deal.DrawPools)
             {
-                List<InnDrawConfig> eligible = new();
+                Draw(game, InnDrawPoolConfigCategory.Instance.DataMap[poolId]);
+            }
+            RollVisits(game);
+        }
+
+        /// <summary>按卡池权重逐次抽取，每次排除已经在场的具名人物</summary>
+        private static void Draw(GameProgressComponent game, InnDrawPoolConfig pool)
+        {
+            var collection = game.GetComponent<CardCollectionComponent>();
+            List<InnDrawConfig> eligible = new(pool.Entries.Length);
+            for (int draw = 0; draw < pool.DrawCount; ++draw)
+            {
+                eligible.Clear();
                 int total = 0;
-                foreach (int id in scenario.DrawPool)
+                foreach (int id in pool.Entries)
                 {
-                    var entry = pool.DataMap[id];
+                    var entry = InnDrawConfigCategory.Instance.DataMap[id];
                     var card = InnCardConfigCategory.Instance.DataMap[entry.CardId];
                     if (card.CharacterId != 0 && HasCharacterCard(collection, card.CharacterId)) continue;
                     eligible.Add(entry);
@@ -173,22 +190,27 @@ namespace ET
                     break;
                 }
             }
+        }
+
+        /// <summary>按档案编号依次判定来访，保证相同存档的随机顺序稳定</summary>
+        private static void RollVisits(GameProgressComponent game)
+        {
+            var collection = game.GetComponent<CardCollectionComponent>();
             var story = game.GetComponent<StoryComponent>();
             List<long> ids = new(story.Children.Keys);
             ids.Sort();
             foreach (long id in ids)
             {
                 var record = story.GetChild<CharacterRecord>(id);
-                InnCardConfig config = InnCardConfigCategory.Instance.DataMap[record.VisitCardId];
-                if (HasCharacterCard(collection, config.CharacterId))
+                var character = InnCharacterConfigCategory.Instance.DataMap[checked((int)id)];
+                if (HasCharacterCard(collection, character.Id))
                 {
                     continue;
                 }
 
-                // 随机游标跟随存档，只在开始回合时推进
-                if (Roll(game, 100) < config.VisitChance)
+                if (Roll(game, 100) < character.VisitChance)
                 {
-                    GiveCard(game, config.Id);
+                    GiveCard(game, record.VisitCardId);
                 }
             }
         }

@@ -13,7 +13,15 @@ namespace ET
 { 
     public enum InnResource
     {
+        /// <summary>
+        /// 金币
+        /// </summary>
+	    [LabelText("金币")]
         Coin = 1,
+        /// <summary>
+        /// 电力
+        /// </summary>
+	    [LabelText("电力")]
         Power = 2,
     }
 } 

@@ -38,7 +38,7 @@ namespace ET
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 槽位名
+        /// 槽位身份
         /// </summary>
         public readonly string Role;
         /// <summary>

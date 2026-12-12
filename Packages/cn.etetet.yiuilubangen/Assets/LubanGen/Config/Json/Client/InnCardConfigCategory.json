@@ -4,7 +4,7 @@
     "Name": "社区伙计",
     "Kind": 1,
     "Tags": [
-      "Worker"
+      "伙计"
     ],
     "Attributes": [
       {
@@ -13,9 +13,6 @@
       }
     ],
     "CharacterId": 0,
-    "Modifiers": [],
-    "VisitChance": 0,
-    "Triggers": [],
     "ArtCell": 1
   },
   {
@@ -23,13 +20,10 @@
     "Name": "热餐",
     "Kind": 2,
     "Tags": [
-      "Food"
+      "口粮"
     ],
     "Attributes": [],
     "CharacterId": 0,
-    "Modifiers": [],
-    "VisitChance": 0,
-    "Triggers": [],
     "ArtCell": 2
   },
   {
@@ -37,7 +31,7 @@
     "Name": "蓄电池",
     "Kind": 2,
     "Tags": [
-      "Battery"
+      "蓄电池"
     ],
     "Attributes": [
       {
@@ -46,9 +40,6 @@
       }
     ],
     "CharacterId": 0,
-    "Modifiers": [],
-    "VisitChance": 0,
-    "Triggers": [],
     "ArtCell": 3
   },
   {
@@ -58,11 +49,6 @@
     "Tags": [],
     "Attributes": [],
     "CharacterId": 0,
-    "Modifiers": [
-      1
-    ],
-    "VisitChance": 0,
-    "Triggers": [],
     "ArtCell": 4
   },
   {
@@ -72,11 +58,6 @@
     "Tags": [],
     "Attributes": [],
     "CharacterId": 0,
-    "Modifiers": [
-      2
-    ],
-    "VisitChance": 0,
-    "Triggers": [],
     "ArtCell": 5
   },
   {
@@ -84,18 +65,10 @@
     "Name": "行商",
     "Kind": 1,
     "Tags": [
-      "Guest"
+      "旅客"
     ],
     "Attributes": [],
     "CharacterId": 0,
-    "Modifiers": [
-      3,
-      4
-    ],
-    "VisitChance": 0,
-    "Triggers": [
-      1
-    ],
     "ArtCell": 6
   },
   {
@@ -103,8 +76,8 @@
     "Name": "修理师阿岚",
     "Kind": 1,
     "Tags": [
-      "Guest",
-      "Known"
+      "旅客",
+      "熟人"
     ],
     "Attributes": [
       {
@@ -113,9 +86,6 @@
       }
     ],
     "CharacterId": 107,
-    "Modifiers": [],
-    "VisitChance": 50,
-    "Triggers": [],
     "ArtCell": 7
   }
 ]

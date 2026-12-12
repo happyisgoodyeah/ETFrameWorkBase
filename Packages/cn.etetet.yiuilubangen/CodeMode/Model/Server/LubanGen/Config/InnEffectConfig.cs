@@ -42,7 +42,7 @@ namespace ET
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 类型
+        /// 效果类型
         /// </summary>
         public readonly InnEffectKind Kind;
         /// <summary>
@@ -58,7 +58,7 @@ namespace ET
         /// </summary>
         public readonly int RequiredSlot;
         /// <summary>
-        /// 人物目标槽
+        /// 目标卡牌槽
         /// </summary>
         public readonly int SubjectSlot;
     

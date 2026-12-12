@@ -1,33 +1,33 @@
 <module name="">
     <enum name="InnCardKind">
-        <var name="Person" value="1"/>
-        <var name="Material" value="2"/>
-        <var name="Furniture" value="3"/>
+        <var name="Person" alias="人物" value="1"/>
+        <var name="Material" alias="物品" value="2"/>
+        <var name="Furniture" alias="家具" value="3"/>
     </enum>
     <enum name="InnEffectKind">
-        <var name="Resource" value="1"/>
-        <var name="Favor" value="2"/>
-        <var name="GrantCard" value="3"/>
-        <var name="UnlockDistrict" value="4"/>
-        <var name="MeetCharacter" value="5"/>
-        <var name="ChangeAttribute" value="6"/>
-        <var name="CreateEvent" value="7"/>
+        <var name="Resource" alias="资源" value="1"/>
+        <var name="Favor" alias="好感度" value="2"/>
+        <var name="GrantCard" alias="获得卡牌" value="3"/>
+        <var name="UnlockDistrict" alias="解锁地区" value="4"/>
+        <var name="MeetCharacter" alias="结识人物" value="5"/>
+        <var name="ChangeAttribute" alias="修改属性" value="6"/>
+        <var name="CreateEvent" alias="创建事件" value="7"/>
     </enum>
     <enum name="InnAttribute">
-        <var name="Power" value="1"/>
-        <var name="Repair" value="2"/>
+        <var name="Power" alias="供电" value="1"/>
+        <var name="Repair" alias="检修" value="2"/>
     </enum>
     <bean name="InnAttributeValue" sep=":">
         <var name="Key" type="InnAttribute"/>
         <var name="Value" type="int"/>
     </bean>
     <enum name="InnResource">
-        <var name="Coin" value="1"/>
-        <var name="Power" value="2"/>
+        <var name="Coin" alias="金币" value="1"/>
+        <var name="Power" alias="电力" value="2"/>
     </enum>
     <enum name="InnCardExit">
-        <var name="Return" value="1"/>
-        <var name="Consume" value="2"/>
-        <var name="Leave" value="3"/>
+        <var name="Return" alias="归还" value="1"/>
+        <var name="Consume" alias="消耗" value="2"/>
+        <var name="Leave" alias="离店" value="3"/>
     </enum>
 </module>

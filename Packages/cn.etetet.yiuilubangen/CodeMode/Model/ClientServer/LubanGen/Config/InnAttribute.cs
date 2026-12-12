@@ -13,7 +13,15 @@ namespace ET
 { 
     public enum InnAttribute
     {
+        /// <summary>
+        /// 供电
+        /// </summary>
+	    [LabelText("供电")]
         Power = 1,
+        /// <summary>
+        /// 检修
+        /// </summary>
+	    [LabelText("检修")]
         Repair = 2,
     }
 } 

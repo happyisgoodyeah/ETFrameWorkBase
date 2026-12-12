@@ -18,6 +18,7 @@ namespace ET
         public InnModifierConfig(ByteBuf _buf) 
         {
             Id = _buf.ReadInt();
+            CardId = _buf.ReadInt();
             ActionId = _buf.ReadInt();
             Role = _buf.ReadString();
             EffectId = _buf.ReadInt();
@@ -35,6 +36,10 @@ namespace ET
         /// 编号
         /// </summary>
         public readonly int Id;
+        /// <summary>
+        /// 适用卡牌ID
+        /// </summary>
+        public readonly int CardId;
         /// <summary>
         /// 适用行动
         /// </summary>
@@ -64,6 +69,7 @@ namespace ET
         {
             return "{ "
             + "Id:" + Id + ","
+            + "CardId:" + CardId + ","
             + "ActionId:" + ActionId + ","
             + "Role:" + Role + ","
             + "EffectId:" + EffectId + ","

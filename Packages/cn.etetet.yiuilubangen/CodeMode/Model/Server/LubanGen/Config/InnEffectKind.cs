@@ -13,12 +13,40 @@ namespace ET
 { 
     public enum InnEffectKind
     {
+        /// <summary>
+        /// 资源
+        /// </summary>
+	    [LabelText("资源")]
         Resource = 1,
+        /// <summary>
+        /// 好感度
+        /// </summary>
+	    [LabelText("好感度")]
         Favor = 2,
+        /// <summary>
+        /// 获得卡牌
+        /// </summary>
+	    [LabelText("获得卡牌")]
         GrantCard = 3,
+        /// <summary>
+        /// 解锁地区
+        /// </summary>
+	    [LabelText("解锁地区")]
         UnlockDistrict = 4,
+        /// <summary>
+        /// 结识人物
+        /// </summary>
+	    [LabelText("结识人物")]
         MeetCharacter = 5,
+        /// <summary>
+        /// 修改属性
+        /// </summary>
+	    [LabelText("修改属性")]
         ChangeAttribute = 6,
+        /// <summary>
+        /// 创建事件
+        /// </summary>
+	    [LabelText("创建事件")]
         CreateEvent = 7,
     }
 } 

@@ -20,12 +20,9 @@ namespace ET
             Id = _buf.ReadInt();
             Name = _buf.ReadString();
             DistrictId = _buf.ReadInt();
-            {int __n0 = _buf.ReadSize(); StartCards = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); StartCards[__index0] = __e0;}}
-            {int __n0 = _buf.ReadSize(); DailyCards = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); DailyCards[__index0] = __e0;}}
             StartPower = _buf.ReadInt();
             {int __n0 = _buf.ReadSize(); Checks = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Checks[__index0] = __e0;}}
-            {int __n0 = _buf.ReadSize(); DrawPool = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); DrawPool[__index0] = __e0;}}
-            DrawCount = _buf.ReadInt();
+            DealId = _buf.ReadInt();
 
             EndInit();
         }
@@ -48,14 +45,6 @@ namespace ET
         /// </summary>
         public readonly int DistrictId;
         /// <summary>
-        /// 初始卡
-        /// </summary>
-        public readonly int[] StartCards;
-        /// <summary>
-        /// 每回合发牌
-        /// </summary>
-        public readonly int[] DailyCards;
-        /// <summary>
         /// 初始储电
         /// </summary>
         public readonly int StartPower;
@@ -64,13 +53,9 @@ namespace ET
         /// </summary>
         public readonly int[] Checks;
         /// <summary>
-        /// 额外抽牌候选
+        /// 发牌方案ID
         /// </summary>
-        public readonly int[] DrawPool;
-        /// <summary>
-        /// 每回合额外抽取次数
-        /// </summary>
-        public readonly int DrawCount;
+        public readonly int DealId;
     
         public const int __ID__ = -1636495589;
         public override int GetTypeId() => __ID__;
@@ -86,12 +71,9 @@ namespace ET
             + "Id:" + Id + ","
             + "Name:" + Name + ","
             + "DistrictId:" + DistrictId + ","
-            + "StartCards:" + Luban.StringUtil.CollectionToString(StartCards) + ","
-            + "DailyCards:" + Luban.StringUtil.CollectionToString(DailyCards) + ","
             + "StartPower:" + StartPower + ","
             + "Checks:" + Luban.StringUtil.CollectionToString(Checks) + ","
-            + "DrawPool:" + Luban.StringUtil.CollectionToString(DrawPool) + ","
-            + "DrawCount:" + DrawCount + ","
+            + "DealId:" + DealId + ","
             + "}";
         }
 

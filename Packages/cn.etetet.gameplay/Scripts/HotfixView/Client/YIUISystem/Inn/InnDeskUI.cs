@@ -82,24 +82,6 @@ namespace ET.Client
             Click(item.u_ComPick, choose);
         }
 
-        /// <summary>将卡牌标签或投入身份显示为中文</summary>
-        internal static string Term(string key) => key switch
-        {
-            "Guest" => "旅客",
-            "Food" => "口粮",
-            "Worker" => "伙计",
-            "Known" => "熟人",
-            "Battery" => "蓄电池",
-            "Meal" => "餐食",
-            "Explorer" => "探索者",
-            "Participant" => "参与者",
-            "Visitor" => "来访者",
-            "Device" => "待修电池",
-            "Mechanic" => "检修员",
-            "Grid" => "供电电池",
-            _ => key
-        };
-
         /// <summary>显示槽位和卡牌共同使用的属性名称</summary>
         internal static string Attribute(InnAttribute key) => key switch
         {

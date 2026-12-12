@@ -23,9 +23,6 @@ namespace ET
             {int __n0 = _buf.ReadSize(); Tags = new string[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { string __e0;__e0 = _buf.ReadString(); Tags[__index0] = __e0;}}
             {int __n0 = _buf.ReadSize(); Attributes = new InnAttributeValue[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { InnAttributeValue __e0;__e0 = global::ET.InnAttributeValue.DeserializeInnAttributeValue(_buf); Attributes[__index0] = __e0;}}
             CharacterId = _buf.ReadInt();
-            {int __n0 = _buf.ReadSize(); Modifiers = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Modifiers[__index0] = __e0;}}
-            VisitChance = _buf.ReadInt();
-            {int __n0 = _buf.ReadSize(); Triggers = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Triggers[__index0] = __e0;}}
             ArtCell = _buf.ReadInt();
 
             EndInit();
@@ -45,7 +42,7 @@ namespace ET
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 类型
+        /// 卡牌类型
         /// </summary>
         public readonly InnCardKind Kind;
         /// <summary>
@@ -60,18 +57,6 @@ namespace ET
         /// 人物档案ID
         /// </summary>
         public readonly int CharacterId;
-        /// <summary>
-        /// 修正ID列表
-        /// </summary>
-        public readonly int[] Modifiers;
-        /// <summary>
-        /// 来访百分比
-        /// </summary>
-        public readonly int VisitChance;
-        /// <summary>
-        /// 以此牌完成行动的额外效果
-        /// </summary>
-        public readonly int[] Triggers;
         /// <summary>
         /// 卡面图集格号（从 1 开始，0 用类型图标）
         /// </summary>
@@ -95,9 +80,6 @@ namespace ET
             + "Tags:" + Luban.StringUtil.CollectionToString(Tags) + ","
             + "Attributes:" + Luban.StringUtil.CollectionToString(Attributes) + ","
             + "CharacterId:" + CharacterId + ","
-            + "Modifiers:" + Luban.StringUtil.CollectionToString(Modifiers) + ","
-            + "VisitChance:" + VisitChance + ","
-            + "Triggers:" + Luban.StringUtil.CollectionToString(Triggers) + ","
             + "ArtCell:" + ArtCell + ","
             + "}";
         }
