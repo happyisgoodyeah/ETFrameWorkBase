@@ -25,35 +25,39 @@ namespace ET.Client
             await EventSystem.Instance.PublishAsync(root, new InnGameReady { Game = game });
         }
 
-        /// <summary>打开旅馆槽位并为新档创建首回合</summary>
+        /// <summary>打开旅馆槽位，首回合写盘成功后再切换到新局</summary>
         public static async ETTask<GameProgressComponent> OpenAsync(SaveManagerComponent manager, string slotId)
         {
             SaveDataRoot data;
             if (manager.GetSlot(slotId) == null)
             {
-                SaveSlot slot = await manager.CreateSaveAsync(slotId, "旅馆经营", SaveSlotType.Auto);
+                SaveSlot slot = await manager.CreateSaveAsync(slotId, "旅馆经营", SaveSlotType.Auto, CreateGame);
                 data = slot?.GetDataRoot();
             }
             else
             {
-                data = await manager.LoadSaveAsync(slotId);
+                data = await manager.LoadSaveAsync(slotId, InitializeEmptySave);
             }
             if (data == null)
             {
                 throw new InvalidOperationException("无法打开旅馆经营存档");
             }
 
-            // 存档管理器先创建空数据根，再由业务填充首局
-            var game = data.GetComponent<GameProgressComponent>();
-            if (game == null)
-            {
-                game = data.AddComponent<GameProgressComponent, int, uint>(FirstScenario, unchecked((uint)data.Id));
-                EntityRef<GameProgressComponent> gameRef = game;
-                await game.SaveProgressAsync();
-                game = gameRef;
-            }
+            return data.GetComponent<GameProgressComponent>();
+        }
 
-            return game;
+        /// <summary>兼容旧版先写入空数据根的存档</summary>
+        private static bool InitializeEmptySave(SaveDataRoot data)
+        {
+            if (data.GetComponent<GameProgressComponent>() != null) return false;
+            CreateGame(data);
+            return true;
+        }
+
+        /// <summary>按首个剧本创建旅馆经营局</summary>
+        private static void CreateGame(SaveDataRoot data)
+        {
+            data.AddComponent<GameProgressComponent, int, uint>(FirstScenario, unchecked((uint)data.Id));
         }
     }
 }
