@@ -44,7 +44,8 @@ namespace ET
             }
         }
         
-        public void Run(Unit unit, NumbericChange args)
+        /// <summary>按属性编号和所属实体的场景分发数值变化</summary>
+        public void Run(NumbericChange args)
         {
             List<NumericWatcherInfo> list;
             if (!this.allWatchers.TryGetValue(args.NumericType, out list))
@@ -52,14 +53,14 @@ namespace ET
                 return;
             }
 
-            int unitDomainSceneType = unit.IScene.SceneType;
+            int sceneType = args.Owner.IScene.SceneType;
             foreach (NumericWatcherInfo numericWatcher in list)
             {
-                if (!SceneTypeSingleton.IsSame(numericWatcher.SceneType, unitDomainSceneType))
+                if (!SceneTypeSingleton.IsSame(numericWatcher.SceneType, sceneType))
                 {
                     continue;
                 }
-                numericWatcher.INumericWatcher.Run(unit, args);
+                numericWatcher.INumericWatcher.Run(args);
             }
         }
     }

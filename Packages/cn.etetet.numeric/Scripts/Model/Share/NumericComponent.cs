@@ -42,6 +42,7 @@ namespace ET
             self.Insert(numericType, value, false);
         }
 
+        /// <summary>更新数值并按需重算派生属性，公开变化时携带所属实体</summary>
         public static void Insert(this NumericComponent self, int numericType, long value, bool isPublicEvent = true)
         {
             long oldValue = self.GetByKey(numericType);
@@ -61,7 +62,7 @@ namespace ET
             if (isPublicEvent)
             {
                 EventSystem.Instance.Publish(self.Scene(),
-                    new NumbericChange() { Unit = self.GetParent<Unit>(), New = value, Old = oldValue, NumericType = numericType });
+                    new NumbericChange { Owner = self.Parent, New = value, Old = oldValue, NumericType = numericType });
             }
         }
 
@@ -91,13 +92,13 @@ namespace ET
     
     public struct NumbericChange
     {
-        public Unit Unit;
+        public Entity Owner;
         public int NumericType;
         public long Old;
         public long New;
     }
 
-    [ComponentOf(typeof (Unit))]
+    [ComponentOf]
     public class NumericComponent: Entity, IAwake, ITransfer
     {
         [BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
