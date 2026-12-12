@@ -1,0 +1,51 @@
+[
+  {
+    "Id": 1,
+    "Name": "普通客房",
+    "ActionId": 1,
+    "FurnitureSlots": 3,
+    "OneShot": false
+  },
+  {
+    "Id": 2,
+    "Name": "发电机",
+    "ActionId": 2,
+    "FurnitureSlots": 0,
+    "OneShot": false
+  },
+  {
+    "Id": 3,
+    "Name": "街口探访",
+    "ActionId": 3,
+    "FurnitureSlots": 0,
+    "OneShot": true
+  },
+  {
+    "Id": 4,
+    "Name": "社区筹款",
+    "ActionId": 4,
+    "FurnitureSlots": 0,
+    "OneShot": false
+  },
+  {
+    "Id": 5,
+    "Name": "旅馆会客厅",
+    "ActionId": 5,
+    "FurnitureSlots": 0,
+    "OneShot": false
+  },
+  {
+    "Id": 6,
+    "Name": "住客的检修委托",
+    "ActionId": 6,
+    "FurnitureSlots": 0,
+    "OneShot": true
+  },
+  {
+    "Id": 7,
+    "Name": "街坊的求援信",
+    "ActionId": 7,
+    "FurnitureSlots": 0,
+    "OneShot": true
+  }
+]

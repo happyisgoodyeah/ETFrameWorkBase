@@ -1,0 +1,128 @@
+[
+  {
+    "Id": 1,
+    "Name": "房费",
+    "Kind": 1,
+    "Amount": 10,
+    "Target": 1,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 2,
+    "Name": "供餐好感",
+    "Kind": 2,
+    "Amount": 2,
+    "Target": 0,
+    "RequiredSlot": 2,
+    "SubjectSlot": 1
+  },
+  {
+    "Id": 3,
+    "Name": "储电",
+    "Kind": 1,
+    "Amount": 2,
+    "Target": 2,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 4,
+    "Name": "发现旧街",
+    "Kind": 4,
+    "Amount": 1,
+    "Target": 2,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 5,
+    "Name": "结识阿岚",
+    "Kind": 5,
+    "Amount": 1,
+    "Target": 107,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 6,
+    "Name": "筹款",
+    "Kind": 1,
+    "Amount": 5,
+    "Target": 1,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 7,
+    "Name": "交谈好感",
+    "Kind": 2,
+    "Amount": 1,
+    "Target": 0,
+    "RequiredSlot": 0,
+    "SubjectSlot": 6
+  },
+  {
+    "Id": 8,
+    "Name": "检修委托",
+    "Kind": 7,
+    "Amount": 1,
+    "Target": 6,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 9,
+    "Name": "蓄电池供电能力",
+    "Kind": 6,
+    "Amount": 1,
+    "Target": 1,
+    "RequiredSlot": 0,
+    "SubjectSlot": 7
+  },
+  {
+    "Id": 10,
+    "Name": "检修经验",
+    "Kind": 6,
+    "Amount": 1,
+    "Target": 2,
+    "RequiredSlot": 8,
+    "SubjectSlot": 8
+  },
+  {
+    "Id": 11,
+    "Name": "应急供电委托",
+    "Kind": 7,
+    "Amount": 1,
+    "Target": 7,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 12,
+    "Name": "应急供电",
+    "Kind": 1,
+    "Amount": 4,
+    "Target": 2,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 13,
+    "Name": "口粮",
+    "Kind": 3,
+    "Amount": 1,
+    "Target": 102,
+    "RequiredSlot": 0,
+    "SubjectSlot": 0
+  },
+  {
+    "Id": 14,
+    "Name": "额外好感",
+    "Kind": 2,
+    "Amount": 2,
+    "Target": 0,
+    "RequiredSlot": 0,
+    "SubjectSlot": 6
+  }
+]

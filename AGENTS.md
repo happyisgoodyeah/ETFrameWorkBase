@@ -42,7 +42,7 @@
 - `Packages/cn.etetet.yiuiluban`: Luban 工具链
 - `Packages/cn.etetet.yiuilubangen`: Luban 生成产物与加载实现
 - `Packages/cn.etetet.gamebase`: 项目基础层，放可复用、可迁移到其他项目的基础代码
-- `Packages/cn.etetet.gameplay`: 空业务包，新游戏的实体、流程、界面与资源放在这里
+- `Packages/cn.etetet.gameplay` 承载旅馆经营实体、卡牌、行动结算和剧本源表，配置入口为 `Luban/Config/Datas/Inn.xlsx`
 
 ## ET 设计规则
 
@@ -160,7 +160,7 @@
   - `CurrentScenesComponent`
   - `SaveManagerComponent`
   - `YIUIMgrComponent`
-- 基础装配完成后发布 `AppStartInitFinish`，模板没有业务订阅者；新游戏可在 `gameplay` 中订阅此事件并打开首个界面
+- 基础装配完成后发布 `AppStartInitFinish`，`gameplay` 打开旅馆自动存档并发布 `InnGameReady`，经营界面可从该事件取得本局进度
 - ET 的 `Scene` 是 ET 数据树中的逻辑场景实体，不是 Unity 场景对象
 - Unity 的 `Scene` 属于 `UnityEngine.SceneManagement`
 - 需要获取 `Transform`、`GameObject`、场景根节点时，必须显式通过 Unity 场景 API 或场景桥接组件处理

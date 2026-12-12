@@ -1,0 +1,30 @@
+[
+  {
+    "Id": 1,
+    "ActionId": 1,
+    "Role": "Furniture",
+    "EffectId": 1,
+    "Delta": 2
+  },
+  {
+    "Id": 2,
+    "ActionId": 1,
+    "Role": "Furniture",
+    "EffectId": 1,
+    "Delta": -1
+  },
+  {
+    "Id": 3,
+    "ActionId": 1,
+    "Role": "Guest",
+    "EffectId": 1,
+    "Delta": 3
+  },
+  {
+    "Id": 4,
+    "ActionId": 4,
+    "Role": "Participant",
+    "EffectId": 6,
+    "Delta": 2
+  }
+]

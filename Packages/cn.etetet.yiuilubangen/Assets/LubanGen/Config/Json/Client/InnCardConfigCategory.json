@@ -1,0 +1,121 @@
+[
+  {
+    "Id": 101,
+    "Name": "社区伙计",
+    "Kind": 1,
+    "Tags": [
+      "Worker"
+    ],
+    "Attributes": [
+      {
+        "Key": 2,
+        "Value": 1
+      }
+    ],
+    "CharacterId": 0,
+    "Modifiers": [],
+    "VisitChance": 0,
+    "Triggers": [],
+    "ArtCell": 1
+  },
+  {
+    "Id": 102,
+    "Name": "热餐",
+    "Kind": 2,
+    "Tags": [
+      "Food"
+    ],
+    "Attributes": [],
+    "CharacterId": 0,
+    "Modifiers": [],
+    "VisitChance": 0,
+    "Triggers": [],
+    "ArtCell": 2
+  },
+  {
+    "Id": 103,
+    "Name": "蓄电池",
+    "Kind": 2,
+    "Tags": [
+      "Battery"
+    ],
+    "Attributes": [
+      {
+        "Key": 1,
+        "Value": 2
+      }
+    ],
+    "CharacterId": 0,
+    "Modifiers": [],
+    "VisitChance": 0,
+    "Triggers": [],
+    "ArtCell": 3
+  },
+  {
+    "Id": 104,
+    "Name": "暖炉",
+    "Kind": 3,
+    "Tags": [],
+    "Attributes": [],
+    "CharacterId": 0,
+    "Modifiers": [
+      1
+    ],
+    "VisitChance": 0,
+    "Triggers": [],
+    "ArtCell": 4
+  },
+  {
+    "Id": 105,
+    "Name": "破窗帘",
+    "Kind": 3,
+    "Tags": [],
+    "Attributes": [],
+    "CharacterId": 0,
+    "Modifiers": [
+      2
+    ],
+    "VisitChance": 0,
+    "Triggers": [],
+    "ArtCell": 5
+  },
+  {
+    "Id": 106,
+    "Name": "行商",
+    "Kind": 1,
+    "Tags": [
+      "Guest"
+    ],
+    "Attributes": [],
+    "CharacterId": 0,
+    "Modifiers": [
+      3,
+      4
+    ],
+    "VisitChance": 0,
+    "Triggers": [
+      1
+    ],
+    "ArtCell": 6
+  },
+  {
+    "Id": 107,
+    "Name": "修理师阿岚",
+    "Kind": 1,
+    "Tags": [
+      "Guest",
+      "Known"
+    ],
+    "Attributes": [
+      {
+        "Key": 2,
+        "Value": 2
+      }
+    ],
+    "CharacterId": 107,
+    "Modifiers": [],
+    "VisitChance": 50,
+    "Triggers": [],
+    "ArtCell": 7
+  }
+]

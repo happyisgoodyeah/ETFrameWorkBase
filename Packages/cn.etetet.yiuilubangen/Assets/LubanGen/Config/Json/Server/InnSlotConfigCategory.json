@@ -1,0 +1,98 @@
+[
+  {
+    "Id": 1,
+    "Role": "Guest",
+    "Kind": 1,
+    "Tag": "Guest",
+    "Minimums": [],
+    "Required": true,
+    "Exit": 3
+  },
+  {
+    "Id": 2,
+    "Role": "Meal",
+    "Kind": 2,
+    "Tag": "Food",
+    "Minimums": [],
+    "Required": false,
+    "Exit": 2
+  },
+  {
+    "Id": 3,
+    "Role": "Battery",
+    "Kind": 2,
+    "Tag": "Battery",
+    "Minimums": [
+      {
+        "Key": 1,
+        "Value": 2
+      }
+    ],
+    "Required": true,
+    "Exit": 2
+  },
+  {
+    "Id": 4,
+    "Role": "Explorer",
+    "Kind": 1,
+    "Tag": "Worker",
+    "Minimums": [],
+    "Required": true,
+    "Exit": 1
+  },
+  {
+    "Id": 5,
+    "Role": "Participant",
+    "Kind": 1,
+    "Tag": "Guest",
+    "Minimums": [],
+    "Required": true,
+    "Exit": 1
+  },
+  {
+    "Id": 6,
+    "Role": "Visitor",
+    "Kind": 1,
+    "Tag": "Known",
+    "Minimums": [],
+    "Required": true,
+    "Exit": 3
+  },
+  {
+    "Id": 7,
+    "Role": "Device",
+    "Kind": 2,
+    "Tag": "Battery",
+    "Minimums": [],
+    "Required": true,
+    "Exit": 1
+  },
+  {
+    "Id": 8,
+    "Role": "Mechanic",
+    "Kind": 1,
+    "Tag": "",
+    "Minimums": [
+      {
+        "Key": 2,
+        "Value": 1
+      }
+    ],
+    "Required": false,
+    "Exit": 1
+  },
+  {
+    "Id": 9,
+    "Role": "Grid",
+    "Kind": 2,
+    "Tag": "Battery",
+    "Minimums": [
+      {
+        "Key": 1,
+        "Value": 3
+      }
+    ],
+    "Required": true,
+    "Exit": 1
+  }
+]
