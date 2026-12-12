@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1,
+    "Turn": 3,
+    "Power": 5,
+    "FoodCount": 0,
+    "Final": false
+  },
+  {
+    "Id": 2,
+    "Turn": 10,
+    "Power": 8,
+    "FoodCount": 3,
+    "Final": true
+  }
+]

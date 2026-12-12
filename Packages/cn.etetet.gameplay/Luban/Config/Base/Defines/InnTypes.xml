@@ -1,0 +1,33 @@
+<module name="">
+    <enum name="InnCardKind">
+        <var name="Person" value="1"/>
+        <var name="Material" value="2"/>
+        <var name="Furniture" value="3"/>
+    </enum>
+    <enum name="InnEffectKind">
+        <var name="Resource" value="1"/>
+        <var name="Favor" value="2"/>
+        <var name="GrantCard" value="3"/>
+        <var name="UnlockDistrict" value="4"/>
+        <var name="MeetCharacter" value="5"/>
+        <var name="ChangeAttribute" value="6"/>
+        <var name="CreateEvent" value="7"/>
+    </enum>
+    <enum name="InnAttribute">
+        <var name="Power" value="1"/>
+        <var name="Repair" value="2"/>
+    </enum>
+    <bean name="InnAttributeValue" sep=":">
+        <var name="Key" type="InnAttribute"/>
+        <var name="Value" type="int"/>
+    </bean>
+    <enum name="InnResource">
+        <var name="Coin" value="1"/>
+        <var name="Power" value="2"/>
+    </enum>
+    <enum name="InnCardExit">
+        <var name="Return" value="1"/>
+        <var name="Consume" value="2"/>
+        <var name="Leave" value="3"/>
+    </enum>
+</module>

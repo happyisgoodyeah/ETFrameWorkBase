@@ -77,6 +77,14 @@ MonoBehaviour:
         FilterRuleName: YIUIFilterRule
         AssetTags: 
         UserData: 
+      - CollectPath: Packages/cn.etetet.gameplay/Assets/GameRes/YIUI/Inn
+        CollectorGUID: 43c5c6f6e3e51b243b9e5d498ee32177
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: YIUIFilterRule
+        AssetTags:
+        UserData:
       - CollectPath: Packages/cn.etetet.yiuireddot/Assets/GameRes/YIUI/RedDot
         CollectorGUID: 064901bcbdeacd040a95ac689b59f03b
         CollectorType: 0

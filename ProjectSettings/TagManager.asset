@@ -15,9 +15,9 @@ TagManager:
   - 
   - Map
   - Hidden
-  - 
-  - 
-  - 
+  - Card
+  - CardSlot
+  - CardHand
   - 
   - 
   - 

@@ -1,0 +1,93 @@
+[
+  {
+    "Id": 1,
+    "Name": "普通入住",
+    "Turns": 2,
+    "Slots": [
+      1,
+      2
+    ],
+    "Effects": [
+      1,
+      2,
+      8
+    ],
+    "DialogueId": 0
+  },
+  {
+    "Id": 2,
+    "Name": "发电",
+    "Turns": 1,
+    "Slots": [
+      3
+    ],
+    "Effects": [
+      3
+    ],
+    "DialogueId": 0
+  },
+  {
+    "Id": 3,
+    "Name": "探索旧街",
+    "Turns": 2,
+    "Slots": [
+      4
+    ],
+    "Effects": [
+      4,
+      5
+    ],
+    "DialogueId": 0
+  },
+  {
+    "Id": 4,
+    "Name": "社区筹款",
+    "Turns": 1,
+    "Slots": [
+      5
+    ],
+    "Effects": [
+      6
+    ],
+    "DialogueId": 0
+  },
+  {
+    "Id": 5,
+    "Name": "会客交谈",
+    "Turns": 1,
+    "Slots": [
+      6
+    ],
+    "Effects": [
+      7
+    ],
+    "DialogueId": 1
+  },
+  {
+    "Id": 6,
+    "Name": "检修蓄电池",
+    "Turns": 1,
+    "Slots": [
+      7,
+      8
+    ],
+    "Effects": [
+      9,
+      10
+    ],
+    "DialogueId": 0
+  },
+  {
+    "Id": 7,
+    "Name": "支援街坊电网",
+    "Turns": 1,
+    "Slots": [
+      9
+    ],
+    "Effects": [
+      12,
+      13
+    ],
+    "DialogueId": 0
+  }
+]

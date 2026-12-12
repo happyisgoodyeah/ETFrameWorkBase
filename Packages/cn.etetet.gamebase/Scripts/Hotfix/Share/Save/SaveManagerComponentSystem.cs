@@ -68,17 +68,25 @@ namespace ET
         /// <param name="displayName">展示名称</param>
         /// <param name="slotType">槽位类型</param>
         /// <returns>新建的存档槽位</returns>
-        public static async ETTask<SaveSlot> CreateSaveAsync(
+        public static ETTask<SaveSlot> CreateSaveAsync(
             this SaveManagerComponent self,
             string slotId = null,
             string displayName = null,
             SaveSlotType slotType = SaveSlotType.Manual)
+        {
+            return self.CreateSaveAsync(slotId, displayName, slotType, null);
+        }
+
+        /// <summary>初始化新槽位并写盘，成功后切换到新档</summary>
+        public static async ETTask<SaveSlot> CreateSaveAsync(this SaveManagerComponent self,
+            string slotId, string displayName, SaveSlotType slotType, Action<SaveDataRoot> initialize)
         {
             if (!self.CheckInitialized())
             {
                 return null;
             }
 
+            using var operation = await self.WaitForSlotOperation();
             SaveIndexComponent saveIndex = self.GetIndex();
             string finalSlotId = slotId.IsNullOrWhiteSpace() ? self.GenerateSlotId() : slotId;
             if (saveIndex.GetSlot(finalSlotId) != null)
@@ -94,24 +102,43 @@ namespace ET
 
             SaveDataRoot saveDataRoot = saveSlot.AddChild<SaveDataRoot, string>(finalSlotId);
 
-            self.SetCurrentSlot(finalSlotId);
-            SaveResult result = await self.WriteSlotAsync(saveSlot, saveDataRoot);
-            return result == SaveResult.Success ? saveSlot : null;
+            bool activated = false;
+            try
+            {
+                initialize?.Invoke(saveDataRoot);
+                activated = await self.ActivateSlotAsync(saveSlot, saveDataRoot, true);
+                return activated ? saveSlot : null;
+            }
+            finally
+            {
+                if (!activated)
+                {
+                    saveSlot.Dispose();
+                }
+            }
         }
 
         /// <summary>
-        /// 加载指定存档槽位的数据
+        /// 加载指定存档并释放上一槽位的数据，同槽重复加载会复用当前数据根
         /// </summary>
         /// <param name="self">存档管理器</param>
         /// <param name="slotId">槽位标识</param>
         /// <returns>完整存档数据根</returns>
-        public static async ETTask<SaveDataRoot> LoadSaveAsync(this SaveManagerComponent self, string slotId)
+        public static ETTask<SaveDataRoot> LoadSaveAsync(this SaveManagerComponent self, string slotId)
+        {
+            return self.LoadSaveAsync(slotId, null);
+        }
+
+        /// <summary>加载存档并在切档前保存初始化回调补入的旧档数据</summary>
+        /// <param name="initialize">返回真表示数据根已修改，需要写盘</param>
+        public static async ETTask<SaveDataRoot> LoadSaveAsync(this SaveManagerComponent self, string slotId, Func<SaveDataRoot, bool> initialize)
         {
             if (!self.CheckInitialized())
             {
                 return null;
             }
 
+            using var operation = await self.WaitForSlotOperation();
             SaveSlot saveSlot = self.GetSlot(slotId);
             if (saveSlot == null)
             {
@@ -119,28 +146,31 @@ namespace ET
                 return null;
             }
 
-            SaveDataRoot loadedDataRoot = saveSlot.GetDataRoot();
-            if (loadedDataRoot != null)
+            SaveDataRoot saveDataRoot = saveSlot.GetDataRoot();
+            bool alreadyLoaded = saveDataRoot != null;
+            if (!alreadyLoaded)
             {
-                saveSlot.IsDataLoaded = true;
-                saveSlot.LastLoadedTime = DateTime.Now;
-                self.SetCurrentSlot(slotId);
-                return loadedDataRoot;
+                saveDataRoot = await self.ReadDataRootAsync(saveSlot);
+                if (saveDataRoot == null)
+                {
+                    return null;
+                }
+                saveSlot.AddChild(saveDataRoot);
             }
-
-            SaveDataRoot saveDataRoot = await self.ReadDataRootAsync(saveSlot);
-            if (saveDataRoot == null)
+            bool activated = false;
+            try
             {
-                return null;
+                bool modified = initialize?.Invoke(saveDataRoot) == true;
+                activated = await self.ActivateSlotAsync(saveSlot, saveDataRoot, modified);
+                return activated ? saveDataRoot : null;
             }
-
-            saveSlot.ClearDataRoot();
-            saveSlot.AddChild(saveDataRoot);
-            saveSlot.IsDataLoaded = true;
-            saveSlot.LastLoadedTime = DateTime.Now;
-            self.SetCurrentSlot(slotId);
-
-            return saveDataRoot;
+            finally
+            {
+                if (!activated && !alreadyLoaded)
+                {
+                    saveSlot.ClearDataRoot();
+                }
+            }
         }
 
         /// <summary>
@@ -160,7 +190,7 @@ namespace ET
         }
 
         /// <summary>
-        /// 保存指定槽位数据
+        /// 保存指定槽位，写盘后释放为本次保存临时读入的数据
         /// </summary>
         /// <param name="self">存档管理器</param>
         /// <param name="slotId">槽位标识</param>
@@ -172,6 +202,7 @@ namespace ET
                 return SaveResult.NotInitialized;
             }
 
+            using var operation = await self.WaitForSlotOperation();
             SaveSlot saveSlot = self.GetSlot(slotId);
             if (saveSlot == null)
             {
@@ -179,18 +210,25 @@ namespace ET
             }
 
             SaveDataRoot saveDataRoot = saveSlot.GetDataRoot();
-            if (saveDataRoot == null)
+            if (saveDataRoot != null)
             {
-                saveDataRoot = await self.ReadDataRootAsync(saveSlot);
-                if (saveDataRoot == null)
-                {
-                    return SaveResult.Failed;
-                }
-
-                saveSlot.AddChild(saveDataRoot);
+                return await self.WriteSlotAsync(saveSlot, saveDataRoot);
             }
 
-            return await self.WriteSlotAsync(saveSlot, saveDataRoot);
+            saveDataRoot = await self.ReadDataRootAsync(saveSlot);
+            if (saveDataRoot == null)
+            {
+                return SaveResult.Failed;
+            }
+            saveSlot.AddChild(saveDataRoot);
+            try
+            {
+                return await self.WriteSlotAsync(saveSlot, saveDataRoot);
+            }
+            finally
+            {
+                saveSlot.ClearDataRoot();
+            }
         }
 
         /// <summary>
@@ -206,6 +244,7 @@ namespace ET
                 return SaveResult.NotInitialized;
             }
 
+            using var operation = await self.WaitForSlotOperation();
             SaveSlot saveSlot = self.GetSlot(slotId);
             if (saveSlot == null)
             {
@@ -284,6 +323,47 @@ namespace ET
 
             Log.Error("存档管理器尚未初始化");
             return false;
+        }
+
+        /// <summary>按管理器串行执行槽位读写，避免切档期间释放仍在使用的数据根</summary>
+        private static ETTask<CoroutineLock> WaitForSlotOperation(this SaveManagerComponent self)
+        {
+            return self.Root().GetComponent<CoroutineLockComponent>().Wait(typeof(SaveManagerComponent).FullName.GetLongHashCode(), self.InstanceId, 0);
+        }
+
+        /// <summary>提交目标槽位的数据和选档索引，成功后释放上一槽位的数据根</summary>
+        private static async ETTask<bool> ActivateSlotAsync(this SaveManagerComponent self, SaveSlot slot, SaveDataRoot data, bool writeData)
+        {
+            string previousId = self.CurrentSlotId;
+            if (writeData || previousId != slot.SlotId)
+            {
+                var index = self.GetIndex();
+                // 写入目标档号，直到索引落盘才交接当前局的所有权
+                index.CurrentSlotId = slot.SlotId;
+                try
+                {
+                    if (writeData)
+                    {
+                        if (await self.WriteSlotAsync(slot, data) != SaveResult.Success) return false;
+                    }
+                    else
+                    {
+                        await self.SaveIndexAsync();
+                    }
+                }
+                finally
+                {
+                    index.CurrentSlotId = previousId;
+                }
+            }
+            self.SetCurrentSlot(slot.SlotId);
+            if (previousId != slot.SlotId)
+            {
+                self.GetSlot(previousId)?.ClearDataRoot();
+            }
+            slot.IsDataLoaded = true;
+            slot.LastLoadedTime = DateTime.Now;
+            return true;
         }
 
         /// <summary>

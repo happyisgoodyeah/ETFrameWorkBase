@@ -1,0 +1,17 @@
+[
+  {
+    "Id": 1,
+    "CardId": 102,
+    "Weight": 3
+  },
+  {
+    "Id": 2,
+    "CardId": 103,
+    "Weight": 2
+  },
+  {
+    "Id": 3,
+    "CardId": 106,
+    "Weight": 1
+  }
+]

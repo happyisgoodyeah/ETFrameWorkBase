@@ -2,6 +2,7 @@
 {
 	public interface INumericWatcher
 	{
-		void Run(Unit unit, NumbericChange args);
+		/// <summary>处理指定实体的一次数值变化</summary>
+		void Run(NumbericChange args);
 	}
 }

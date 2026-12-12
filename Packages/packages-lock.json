@@ -41,7 +41,11 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
-        "cn.etetet.core": "3.0.3"
+        "cn.etetet.core": "3.0.3",
+        "cn.etetet.loader": "3.0.1",
+        "com.unity.ugui": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.physics2d": "1.0.0"
       }
     },
     "cn.etetet.gameplay": {
@@ -49,10 +53,12 @@
       "depth": 0,
       "source": "embedded",
       "dependencies": {
+        "cn.etetet.numeric": "3.0.0",
         "cn.etetet.core": "3.0.3",
         "cn.etetet.gamebase": "0.1.0",
         "cn.etetet.startbase": "0.1.0",
-        "cn.etetet.yiuiframework": "3.1.4"
+        "cn.etetet.yiuiframework": "3.1.4",
+        "cn.etetet.yiuilubangen": "0.0.0"
       }
     },
     "cn.etetet.http": {
