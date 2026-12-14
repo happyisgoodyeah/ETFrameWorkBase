@@ -91,14 +91,16 @@ namespace ET.Client
     /// </summary>
     public struct PointerInputContext
     {
-        /// <summary>发起手势的模式与按下时命中的 UI 根节点</summary>
+        /// <summary>发起本次手势时的输入模式</summary>
         public InputMode Mode;
+
+        /// <summary>UI 模式下按下时射线命中的对象，拖拽期间保留为手势来源</summary>
         public GameObject PressUIObject;
 
         /// <summary>鼠标为 -1，触屏为主触点标识</summary>
         public int PointerId;
 
-        /// <summary>当前位置遮挡场景的 UI 对象</summary>
+        /// <summary>当前指针位置命中的 UI 对象，松开时可作为候选落点，未命中时为空</summary>
         public GameObject UIObject;
 
         /// <summary>
