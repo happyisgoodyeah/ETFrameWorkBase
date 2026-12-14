@@ -31,19 +31,19 @@ namespace ET
         }
 
         /// <summary>
-        /// 方案ID
+        /// 发牌方案的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 新局初始卡牌ID
+        /// 仅新局开场发放的卡牌 ID
         /// </summary>
         public readonly int[] StartCards;
         /// <summary>
-        /// 每回合固定卡牌ID
+        /// 每回合固定发放的卡牌 ID，含首回合
         /// </summary>
         public readonly int[] DailyCards;
         /// <summary>
-        /// 依次抽取的卡池ID
+        /// 固定发牌后依次抽取的卡池 ID
         /// </summary>
         public readonly int[] DrawPools;
     

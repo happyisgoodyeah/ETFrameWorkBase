@@ -34,31 +34,31 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 效果的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 收益项
+        /// 预览和日志显示的效果名
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 效果类型
+        /// 效果类型，决定目标与数量的含义
         /// </summary>
         public readonly InnEffectKind Kind;
         /// <summary>
-        /// 基础数量
+        /// 修正前的增减值、张数或事件数
         /// </summary>
         public readonly int Amount;
         /// <summary>
-        /// 资源或配置ID
+        /// 效果指向的资源、属性或配置编号
         /// </summary>
         public readonly int Target;
         /// <summary>
-        /// 需要已填的槽
+        /// 生效所需的已填槽位 ID，0 不限
         /// </summary>
         public readonly int RequiredSlot;
         /// <summary>
-        /// 目标卡牌槽
+        /// 好感或属性的目标槽位 ID，其他填 0
         /// </summary>
         public readonly int SubjectSlot;
     

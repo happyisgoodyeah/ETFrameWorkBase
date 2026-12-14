@@ -34,31 +34,31 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 槽位的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 槽位身份
+        /// 槽位身份，用于匹配修正和触发规则
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// 卡牌类型
+        /// 此槽接受的卡牌类型
         /// </summary>
         public readonly InnCardKind Kind;
         /// <summary>
-        /// 要求标签
+        /// 卡牌须有的标签，留空不限
         /// </summary>
         public readonly string Tag;
         /// <summary>
-        /// 各项最低属性
+        /// 属性下限，须逐项满足，如供电:2
         /// </summary>
         public readonly InnAttributeValue[] Minimums;
         /// <summary>
-        /// 必填
+        /// 勾选后必须放入卡牌才能确认
         /// </summary>
         public readonly bool Required;
         /// <summary>
-        /// 去向
+        /// 结算后归还、消耗或离店
         /// </summary>
         public readonly InnCardExit Exit;
     

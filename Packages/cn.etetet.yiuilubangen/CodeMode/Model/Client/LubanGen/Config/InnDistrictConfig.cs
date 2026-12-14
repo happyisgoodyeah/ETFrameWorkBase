@@ -30,15 +30,15 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 地区的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 地区名
+        /// 地图显示的地区名
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 行动点模板列表
+        /// 每个 ID 创建一个行动点，允许重复
         /// </summary>
         public readonly int[] Sites;
     

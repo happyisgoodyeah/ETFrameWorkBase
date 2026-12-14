@@ -29,11 +29,11 @@ namespace ET
         }
 
         /// <summary>
-        /// 人物档案ID
+        /// 人物档案编号，供人物卡引用
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 来访概率（0 至 100）
+        /// 已结识且不在场时每回合的来访率（%）
         /// </summary>
         public readonly int VisitChance;
     

@@ -32,23 +32,23 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 行动点模板的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 地点或事件
+        /// 建筑或事件的显示名称
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 行动ID
+        /// 此处可执行的行动 ID
         /// </summary>
         public readonly int ActionId;
         /// <summary>
-        /// 家具格数
+        /// 常驻家具格数，0 表示无家具格
         /// </summary>
         public readonly int FurnitureSlots;
         /// <summary>
-        /// 完成后移除
+        /// 勾选后，行动完成即移除此行动点
         /// </summary>
         public readonly bool OneShot;
     

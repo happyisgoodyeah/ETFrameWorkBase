@@ -33,27 +33,27 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 行动的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 行动名
+        /// 确认行动时显示的名称
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 持续回合
+        /// 持续回合数，含确认当回合
         /// </summary>
         public readonly int Turns;
         /// <summary>
-        /// 槽位ID列表
+        /// 按显示顺序填槽位 ID，不可重复
         /// </summary>
         public readonly int[] Slots;
         /// <summary>
-        /// 有序效果ID列表
+        /// 按结算顺序填基础效果 ID
         /// </summary>
         public readonly int[] Effects;
         /// <summary>
-        /// 交谈配置
+        /// 对话 ID，0 表示无对话
         /// </summary>
         public readonly int DialogueId;
     

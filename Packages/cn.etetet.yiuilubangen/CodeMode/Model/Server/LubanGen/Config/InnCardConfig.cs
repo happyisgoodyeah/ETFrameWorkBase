@@ -34,31 +34,31 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 卡牌模板的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 名称
+        /// 卡面显示的名称
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 卡牌类型
+        /// 卡牌类型，决定能放入哪类槽位
         /// </summary>
         public readonly InnCardKind Kind;
         /// <summary>
-        /// 标签
+        /// 卡牌标签，供槽位和检查点匹配
         /// </summary>
         public readonly string[] Tags;
         /// <summary>
-        /// 初始属性（属性:数值）
+        /// 初始属性及数值，如供电:2
         /// </summary>
         public readonly InnAttributeValue[] Attributes;
         /// <summary>
-        /// 人物档案ID
+        /// 关联的人物档案 ID，0 表示无档案
         /// </summary>
         public readonly int CharacterId;
         /// <summary>
-        /// 卡面图集格号（从 1 开始，0 用类型图标）
+        /// 卡面图集格号从 1 起，0 显示类型文字
         /// </summary>
         public readonly int ArtCell;
     

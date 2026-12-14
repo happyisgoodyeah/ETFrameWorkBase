@@ -30,15 +30,15 @@ namespace ET
         }
 
         /// <summary>
-        /// 卡池ID
+        /// 卡池的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 候选条目ID（Draw）
+        /// 候选抽牌条目 ID，取自 Draw 表
         /// </summary>
         public readonly int[] Entries;
         /// <summary>
-        /// 每回合抽取次数
+        /// 每回合抽取次数，0 表示不抽
         /// </summary>
         public readonly int DrawCount;
     

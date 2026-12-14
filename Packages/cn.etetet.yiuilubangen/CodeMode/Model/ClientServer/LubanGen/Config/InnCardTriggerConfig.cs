@@ -32,23 +32,23 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 触发规则的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 适用卡牌ID
+        /// 触发额外效果的卡牌 ID
         /// </summary>
         public readonly int CardId;
         /// <summary>
-        /// 适用行动
+        /// 允许触发的行动 ID
         /// </summary>
         public readonly int ActionId;
         /// <summary>
-        /// 投入身份
+        /// 投入身份，须与槽位身份相同
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// 附加效果
+        /// 触发时按顺序追加的效果 ID
         /// </summary>
         public readonly int[] Effects;
     

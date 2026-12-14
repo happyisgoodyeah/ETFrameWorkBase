@@ -33,27 +33,27 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 剧本的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 剧本
+        /// 剧本名称
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 初始地区
+        /// 开局解锁的地区 ID
         /// </summary>
         public readonly int DistrictId;
         /// <summary>
-        /// 初始储电
+        /// 新局持有的初始电量
         /// </summary>
         public readonly int StartPower;
         /// <summary>
-        /// 检查点
+        /// 按回合递增填写检查点 ID
         /// </summary>
         public readonly int[] Checks;
         /// <summary>
-        /// 发牌方案ID
+        /// 本剧本使用的发牌方案 ID
         /// </summary>
         public readonly int DealId;
     

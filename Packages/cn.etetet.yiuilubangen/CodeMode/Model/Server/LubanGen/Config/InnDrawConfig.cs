@@ -30,15 +30,15 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 抽牌条目的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 卡牌
+        /// 抽中本条目时发放的卡牌 ID
         /// </summary>
         public readonly int CardId;
         /// <summary>
-        /// 抽取权重
+        /// 正整数权重，越大越容易抽中
         /// </summary>
         public readonly int Weight;
     
