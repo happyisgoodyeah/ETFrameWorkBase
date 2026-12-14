@@ -4,6 +4,7 @@ namespace ET
     [ChildOf(typeof(District))]
     public sealed class ActionSite : Entity, IAwake<int>, ISerializeToEntity
     {
+        /// <summary>建筑或事件对应的场所配置编号</summary>
         public int ConfigId { get; set; }
     }
 }

@@ -32,23 +32,23 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 检查点的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 检查回合
+        /// 在哪个回合结算后检查
         /// </summary>
         public readonly int Turn;
         /// <summary>
-        /// 所需储电
+        /// 结算后所需的最低电量
         /// </summary>
         public readonly int Power;
         /// <summary>
-        /// 所需手牌食物
+        /// 结算后手牌口粮张数下限
         /// </summary>
         public readonly int FoodCount;
         /// <summary>
-        /// 最终检查
+        /// 勾选后通过此检查点即获胜
         /// </summary>
         public readonly bool Final;
     

@@ -13,8 +13,20 @@ namespace ET
 { 
     public enum InnCardExit
     {
+        /// <summary>
+        /// 归还
+        /// </summary>
+	    [LabelText("归还")]
         Return = 1,
+        /// <summary>
+        /// 消耗
+        /// </summary>
+	    [LabelText("消耗")]
         Consume = 2,
+        /// <summary>
+        /// 离店
+        /// </summary>
+	    [LabelText("离店")]
         Leave = 3,
     }
 } 

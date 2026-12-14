@@ -10,7 +10,7 @@ namespace ET
     [FriendOf(typeof(CharacterRecord))]
     public static class InnEffectHelper
     {
-        /// <summary>按行动配置顺序解析可生效的收益项及实际目标</summary>
+        /// <summary>合并行动、答复和投入卡的触发效果，计算本次结算的目标与数量</summary>
         public static void Preview(GameProgressComponent game, ActionSite site, InnActionConfig config, List<InnSettlementEffect> result)
         {
             var collection = game.GetComponent<CardCollectionComponent>();
@@ -24,10 +24,9 @@ namespace ET
             foreach (int slotId in config.Slots)
             {
                 if (action == null || !action.Cards.TryGetValue(slotId, out long inputId)) continue;
-                var card = InnCardConfigCategory.Instance.DataMap[collection.GetChild<Card>(inputId).ConfigId];
-                foreach (int triggerId in card.Triggers)
+                var card = collection.GetChild<Card>(inputId);
+                foreach (var trigger in InnCardTriggerConfigCategory.Instance.ByCard[card.ConfigId])
                 {
-                    var trigger = InnCardTriggerConfigCategory.Instance.DataMap[triggerId];
                     if (trigger.ActionId == config.Id && trigger.Role == InnSlotConfigCategory.Instance.DataMap[slotId].Role)
                     {
                         effectIds.AddRange(trigger.Effects);
@@ -62,7 +61,7 @@ namespace ET
                 {
                     foreach (long cardId in furniture.Cards.Values)
                     {
-                        amount += Modifier(collection, cardId, "Furniture", config.Id, effectId);
+                        amount += Modifier(collection, cardId, InnConfigHelper.FurnitureRole, config.Id, effectId);
                     }
                 }
                 if (action != null)
@@ -79,15 +78,13 @@ namespace ET
             }
         }
 
-        /// <summary>计算单张卡在指定身份下对指定收益项的增减值</summary>
+        /// <summary>从卡牌对应的修正规则中累加匹配行动、身份与效果的增减值</summary>
         private static int Modifier(CardCollectionComponent collection, long cardId, string role, int actionId, int effectId)
         {
             Card card = collection.GetChild<Card>(cardId);
-            var config = InnCardConfigCategory.Instance.DataMap[card.ConfigId];
             int delta = 0;
-            foreach (int id in config.Modifiers)
+            foreach (var modifier in InnModifierConfigCategory.Instance.ByCard[card.ConfigId])
             {
-                var modifier = InnModifierConfigCategory.Instance.DataMap[id];
                 if (modifier.ActionId == actionId && modifier.EffectId == effectId && modifier.Role == role)
                 {
                     delta += modifier.Delta;

@@ -13,8 +13,20 @@ namespace ET
 { 
     public enum InnCardKind
     {
+        /// <summary>
+        /// 人物
+        /// </summary>
+	    [LabelText("人物")]
         Person = 1,
+        /// <summary>
+        /// 物品
+        /// </summary>
+	    [LabelText("物品")]
         Material = 2,
+        /// <summary>
+        /// 家具
+        /// </summary>
+	    [LabelText("家具")]
         Furniture = 3,
     }
 } 

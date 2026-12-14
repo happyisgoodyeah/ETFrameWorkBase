@@ -38,7 +38,9 @@ namespace ET.Client
                 return;
             }
 
-            root.AddComponent<InputComponent>();
+            // 客户端统一使用 UI 输入，界面只处理各自的交互
+            root.AddComponent<InputComponent, InputMode>(InputMode.UI);
+
             //框架就绪，由安装的业务包自行响应
             await EventSystem.Instance.PublishAsync(root, new AppStartInitFinish());
         }

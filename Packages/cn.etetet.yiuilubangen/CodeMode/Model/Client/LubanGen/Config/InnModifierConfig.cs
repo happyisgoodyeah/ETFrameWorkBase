@@ -18,6 +18,7 @@ namespace ET
         public InnModifierConfig(ByteBuf _buf) 
         {
             Id = _buf.ReadInt();
+            CardId = _buf.ReadInt();
             ActionId = _buf.ReadInt();
             Role = _buf.ReadString();
             EffectId = _buf.ReadInt();
@@ -32,23 +33,27 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 修正规则的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 适用行动
+        /// 提供修正的卡牌 ID
+        /// </summary>
+        public readonly int CardId;
+        /// <summary>
+        /// 修正生效的行动 ID
         /// </summary>
         public readonly int ActionId;
         /// <summary>
-        /// 槽位身份
+        /// 匹配槽位身份，常驻家具填“家具”
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// 目标收益项
+        /// 要调整的行动基础效果 ID
         /// </summary>
         public readonly int EffectId;
         /// <summary>
-        /// 增减量
+        /// 加到基础数量上的值，可为负数
         /// </summary>
         public readonly int Delta;
     
@@ -64,6 +69,7 @@ namespace ET
         {
             return "{ "
             + "Id:" + Id + ","
+            + "CardId:" + CardId + ","
             + "ActionId:" + ActionId + ","
             + "Role:" + Role + ","
             + "EffectId:" + EffectId + ","

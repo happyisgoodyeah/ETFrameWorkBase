@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using static ET.Client.InnDeskUI;
 
 namespace ET.Client
@@ -9,7 +8,7 @@ namespace ET.Client
     [FriendOf(typeof(InputComponent))]
     [FriendOf(typeof(InnPanelComponent))]
     [FriendOf(typeof(InnPlaceItemComponent))]
-    [FriendOf(typeof(InnCardItemComponent))]
+    [FriendOf(typeof(InnHandPanelComponent))]
     [FriendOf(typeof(InnRoomPopupComponent))]
     [FriendOf(typeof(InnSlotItemComponent))]
     [FriendOf(typeof(GameProgressComponent))]
@@ -22,19 +21,12 @@ namespace ET.Client
     [FriendOf(typeof(ActionSite))]
     public static partial class InnPanelComponentSystem
     {
-        /// <summary>连接预制体上的常驻按钮与字体</summary>
+        /// <summary>连接经营界面的按钮与字体</summary>
         [EntitySystem]
         private static void YIUIInitialize(this InnPanelComponent self)
         {
             self.Font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Arial" }, 26);
             ApplyFont(RootRect(self), self.Font);
-            self.CardLayer = LayerMask.NameToLayer("Card");
-            self.SlotLayer = LayerMask.NameToLayer("CardSlot");
-            self.HandLayer = LayerMask.NameToLayer("CardHand");
-            if (self.CardLayer < 0 || self.SlotLayer < 0 || self.HandLayer < 0)
-                throw new InvalidOperationException("旅馆拖放需要 Card、CardSlot、CardHand 三个图层");
-            Click(self.u_ComPrev, () => ScrollHand(self, -1));
-            Click(self.u_ComNext, () => ScrollHand(self, 1));
             Click(self.u_ComJournal, () => OpenDirectory(self, self.DistrictId, true));
             Click(self.u_ComDismiss, () => ClosePopup(self));
             Click(self.u_ComListClose, () => ClosePopup(self));
@@ -49,30 +41,41 @@ namespace ET.Client
             if (self.Font != null) UnityEngine.Object.Destroy(self.Font);
         }
 
-        /// <summary>进入经营界面时只接受由卡牌发起的 UI 手势</summary>
+        /// <summary>打开经营面板时接入已绑定本局的常驻手牌层</summary>
         [EntitySystem]
         private static async ETTask<bool> YIUIOpen(this InnPanelComponent self)
         {
-            self.Root().GetComponent<InputComponent>().SetMode(InputMode.UI, 1 << self.CardLayer);
+            self.Hand = self.YIUIMgr().GetPanel<InnHandPanelComponent>();
+            ShowGame(self);
             await ETTask.CompletedTask;
             return true;
         }
 
-        /// <summary>离开经营界面时结束当前手势并恢复场景输入</summary>
+        /// <summary>离开经营界面时结束涉及手牌和房间的手势，保留手牌实例</summary>
         [EntitySystem]
         private static async ETTask<bool> YIUIClose(this InnPanelComponent self)
         {
-            self.Root().GetComponent<InputComponent>().SetMode(InputMode.Scene);
+            self.Hand.Entity.CancelCardPress();
+            CancelPanelPress(self);
             await ETTask.CompletedTask;
             return true;
         }
 
-        /// <summary>绑定经营局并从地图开始展示</summary>
-        public static void ShowGame(this InnPanelComponent self, GameProgressComponent game)
+        /// <summary>仅取消从本面板发起的手势，避免打断其他界面的输入</summary>
+        private static void CancelPanelPress(InnPanelComponent self)
         {
-            self.Game = game;
+            var input = self.Root().GetComponent<InputComponent>();
+            var source = input.PressUIObject;
+            if (source != null && source.transform.IsChildOf(RootRect(self))) input.CancelPress();
+        }
+
+        /// <summary>按当前经营局重建地图和房间的显示状态</summary>
+        private static void ShowGame(InnPanelComponent self)
+        {
+            var hand = self.Hand.Entity;
+            var game = hand.Game.Entity;
             self.DistrictId = InnScenarioConfigCategory.Instance.DataMap[game.ScenarioId].DistrictId;
-            self.SiteId = self.SelectedCardId = 0;
+            self.SiteId = 0;
             self.DirectoryOpen = self.JournalOpen = false;
             if (self.Room.Entity == null)
             {
@@ -82,17 +85,17 @@ namespace ET.Client
                 ApplyFont(RootRect(room), self.Font);
                 Click(room.u_ComClose, () => ClosePopup(self));
             }
-            self.u_ComNotice.text = "选择地图上的旅馆或地点。";
+            self.u_ComNotice.text = hand.SelectedCardId == 0 ? "选择地图上的旅馆或地点。" :
+                InnCardItemComponentSystem.Describe(game.GetComponent<CardCollectionComponent>().GetChild<Card>(hand.SelectedCardId));
             Refresh(self);
         }
 
-        /// <summary>同步地图、手牌及当前浮窗</summary>
+        /// <summary>重绑槽位前结束本面板的手势，仅同步经营信息、地图和浮窗</summary>
         private static void Refresh(InnPanelComponent self)
         {
             // 刷新会把卡面重新绑定给其他卡，先终止旧命中
-            var input = self.Root().GetComponent<InputComponent>();
-            if (input.Mode == InputMode.UI) input.CancelPress();
-            GameProgressComponent game = self.Game;
+            CancelPanelPress(self);
+            GameProgressComponent game = self.Hand.Entity.Game;
             var balances = game.GetComponent<ResourceComponent>().Balances;
             self.u_ComCoin.text = "金币  " + balances[InnResource.Coin];
             self.u_ComPower.text = "电力  " + balances[InnResource.Power];
@@ -120,7 +123,6 @@ namespace ET.Client
                 map.uvRect = new Rect((1 - w) / 2, (1 - h) / 2, w, h);
             }
             DrawMap(self, game);
-            DrawHand(self, game);
             var district = game.GetComponent<WorldMapComponent>().GetChild<District>(self.DistrictId);
             var site = district.GetChild<ActionSite>(self.SiteId);
             if (site == null) self.SiteId = 0;
@@ -177,7 +179,7 @@ namespace ET.Client
         /// <summary>打开指定地区的目录或经营日志</summary>
         private static void OpenDirectory(InnPanelComponent self, long districtId, bool journal)
         {
-            if (self.Busy) return;
+            if (self.Hand.Entity.Busy) return;
             self.SiteId = 0;
             self.DistrictId = districtId;
             self.DirectoryOpen = true;
@@ -189,7 +191,7 @@ namespace ET.Client
         /// <summary>打开指定行动点实例，保留底部手牌输入</summary>
         private static void OpenSite(InnPanelComponent self, long districtId, long siteId)
         {
-            if (self.Busy) return;
+            if (self.Hand.Entity.Busy) return;
             self.DistrictId = districtId;
             self.SiteId = siteId;
             self.DirectoryOpen = false;
@@ -202,7 +204,7 @@ namespace ET.Client
         /// <summary>回到社区地图，已暂放的卡仍由行动管理</summary>
         private static void ClosePopup(InnPanelComponent self)
         {
-            if (self.Busy) return;
+            if (self.Hand.Entity.Busy) return;
             self.SiteId = 0;
             self.DirectoryOpen = self.JournalOpen = false;
             self.u_ComNotice.text = "选择地图上的旅馆或地点。";
@@ -262,52 +264,17 @@ namespace ET.Client
             HideAfter(self.Entries, index);
         }
 
-        /// <summary>复用手牌卡面并同步当前显示的实例</summary>
-        private static void DrawHand(InnPanelComponent self, GameProgressComponent game)
-        {
-            var hand = InnWorldHelper.Hand(game);
-            self.u_ComHandCount.text = $"手牌 {hand.Count}";
-            for (int i = 0; i < hand.Count; ++i)
-            {
-                Card card = hand[i];
-                var item = Item(self, self.HandCards, i, self.u_ComHandScroll.content, self.Font);
-                var rect = RootRect(item);
-                rect.anchorMin = rect.anchorMax = Vector2.up;
-                rect.sizeDelta = self.Room.Entity.u_ComSlotGrid.cellSize;
-                item.ShowCard(card, self.SelectedCardId == card.Id, true);
-                Pointer(item.u_ComPointer, EventTriggerType.Scroll, self.u_ComHandScroll.OnScroll);
-            }
-            HideAfter(self.HandCards, hand.Count);
-        }
-
-        /// <summary>根据手牌布局与视口的实际宽度同步两侧翻页按钮</summary>
-        [EntitySystem]
-        private static void LateUpdate(this InnPanelComponent self)
-        {
-            if (self.Game.Entity == null) return;
-            var scroll = self.u_ComHandScroll;
-            bool overflow = scroll.content.rect.width > scroll.viewport.rect.width;
-            if (self.u_ComPrev.gameObject.activeSelf == overflow) return;
-            self.u_ComPrev.gameObject.SetActive(overflow);
-            self.u_ComNext.gameObject.SetActive(overflow);
-        }
-
-        /// <summary>按可视宽度翻动手牌</summary>
-        private static void ScrollHand(InnPanelComponent self, int direction)
-        {
-            var scroll = self.u_ComHandScroll;
-            float overflow = scroll.content.rect.width - scroll.viewport.rect.width;
-            if (overflow > 0) scroll.horizontalNormalizedPosition = Mathf.Clamp01(scroll.horizontalNormalizedPosition + direction * scroll.viewport.rect.width / overflow);
-        }
-
-        /// <summary>提交保存、回合结算或结局后的新档</summary>
+        /// <summary>提交期间暂停卡牌交互，即使经营面板已切换也要同步常驻手牌</summary>
         private static async ETTask Submit(InnPanelComponent self, bool advance)
         {
-            if (self.Busy) return;
-            self.Root().GetComponent<InputComponent>().CancelPress();
-            self.Busy = true;
+            var hand = self.Hand.Entity;
+            if (hand.Busy) return;
+            CancelPanelPress(self);
+            hand.CancelCardPress();
+            hand.Busy = true;
             EntityRef<InnPanelComponent> panelRef = self;
-            GameProgressComponent game = self.Game;
+            EntityRef<InnHandPanelComponent> handRef = hand;
+            GameProgressComponent game = hand.Game;
             try
             {
                 if (!advance) await game.SaveProgressAsync();
@@ -315,13 +282,18 @@ namespace ET.Client
                 else
                 {
                     var fresh = await AppStartInitFinish_StartInn.OpenAsync(self.Root().GetComponent<SaveManagerComponent>(), "inn_run_" + Guid.NewGuid().ToString("N"));
+                    hand = handRef;
+                    if (hand == null) return;
+                    hand.BindGame(fresh);
                     self = panelRef;
-                    if (self != null) self.ShowGame(fresh);
+                    if (self != null) ShowGame(self);
                     return;
                 }
+                hand = handRef;
+                if (hand == null) return;
+                hand.RefreshHand();
                 self = panelRef;
                 if (self == null) return;
-                self.SelectedCardId = 0;
                 self.u_ComNotice.text = advance ? "回合已结算并保存，可在经营日志查看结果。" : "已保存经营进度。";
                 Refresh(self);
             }
@@ -333,12 +305,29 @@ namespace ET.Client
             }
             finally
             {
-                self = panelRef;
-                if (self != null) self.Busy = false;
+                hand = handRef;
+                if (hand != null) hand.Busy = false;
             }
         }
 
         #region YIUIEvent开始
         #endregion YIUIEvent结束
+    }
+
+    [Event(SceneType.Game)]
+    [FriendOf(typeof(InnPanelComponent))]
+    public sealed class InnHandSelectionChanged_ShowNotice : AEvent<Scene, InnHandSelectionChanged>
+    {
+        /// <summary>经营界面可见时显示选中卡牌的详情</summary>
+        protected override async ETTask Run(Scene scene, InnHandSelectionChanged args)
+        {
+            var panel = scene.YIUIMgr().GetPanel<InnPanelComponent>();
+            if (panel != null && panel.UIBase.ActiveInHierarchy)
+            {
+                var card = args.Card.Entity;
+                panel.u_ComNotice.text = card == null ? "已取消选择。" : InnCardItemComponentSystem.Describe(card);
+            }
+            await ETTask.CompletedTask;
+        }
     }
 }

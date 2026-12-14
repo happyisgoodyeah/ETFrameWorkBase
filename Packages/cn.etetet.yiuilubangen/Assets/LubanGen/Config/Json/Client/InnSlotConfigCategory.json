@@ -1,27 +1,27 @@
 [
   {
     "Id": 1,
-    "Role": "Guest",
+    "Role": "旅客",
     "Kind": 1,
-    "Tag": "Guest",
+    "Tag": "旅客",
     "Minimums": [],
     "Required": true,
     "Exit": 3
   },
   {
     "Id": 2,
-    "Role": "Meal",
+    "Role": "餐食",
     "Kind": 2,
-    "Tag": "Food",
+    "Tag": "口粮",
     "Minimums": [],
     "Required": false,
     "Exit": 2
   },
   {
     "Id": 3,
-    "Role": "Battery",
+    "Role": "蓄电池",
     "Kind": 2,
-    "Tag": "Battery",
+    "Tag": "蓄电池",
     "Minimums": [
       {
         "Key": 1,
@@ -33,43 +33,43 @@
   },
   {
     "Id": 4,
-    "Role": "Explorer",
+    "Role": "探索者",
     "Kind": 1,
-    "Tag": "Worker",
+    "Tag": "伙计",
     "Minimums": [],
     "Required": true,
     "Exit": 1
   },
   {
     "Id": 5,
-    "Role": "Participant",
+    "Role": "参与者",
     "Kind": 1,
-    "Tag": "Guest",
+    "Tag": "旅客",
     "Minimums": [],
     "Required": true,
     "Exit": 1
   },
   {
     "Id": 6,
-    "Role": "Visitor",
+    "Role": "来访者",
     "Kind": 1,
-    "Tag": "Known",
+    "Tag": "熟人",
     "Minimums": [],
     "Required": true,
     "Exit": 3
   },
   {
     "Id": 7,
-    "Role": "Device",
+    "Role": "待修电池",
     "Kind": 2,
-    "Tag": "Battery",
+    "Tag": "蓄电池",
     "Minimums": [],
     "Required": true,
     "Exit": 1
   },
   {
     "Id": 8,
-    "Role": "Mechanic",
+    "Role": "检修员",
     "Kind": 1,
     "Tag": "",
     "Minimums": [
@@ -83,9 +83,9 @@
   },
   {
     "Id": 9,
-    "Role": "Grid",
+    "Role": "供电电池",
     "Kind": 2,
-    "Tag": "Battery",
+    "Tag": "蓄电池",
     "Minimums": [
       {
         "Key": 1,

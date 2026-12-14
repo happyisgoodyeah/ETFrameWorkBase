@@ -42,7 +42,7 @@
 - `Packages/cn.etetet.yiuiluban`: Luban 工具链
 - `Packages/cn.etetet.yiuilubangen`: Luban 生成产物与加载实现
 - `Packages/cn.etetet.gamebase`: 项目基础层，放可复用、可迁移到其他项目的基础代码
-- `Packages/cn.etetet.gameplay` 承载旅馆经营实体、卡牌、行动结算和剧本源表，配置入口为 `Luban/Config/Datas/Inn.xlsx`
+- `Packages/cn.etetet.gameplay` 承载旅馆经营实体、卡牌、行动结算和剧本源表，分表位于 `Luban/Config/Datas/`，由 `Luban/Config/Base/__tables__.xlsx` 注册
 
 ## ET 设计规则
 
@@ -181,6 +181,15 @@
 
 ## Luban
 
+- 旅馆配置按职责维护，跨表引用使用配置 ID，保留存档中已有的编号
+  - `InnScenario.xlsx` 的 Scenario 和 Checkpoint 管理剧本起点、初始电量、发牌方案编号与胜负检查
+  - `InnDeal.xlsx` 的 Deal 管理初始牌、固定牌和有序卡池列表，DrawPool 管理抽取次数与候选条目，Draw 管理卡牌和权重
+  - `InnCard.xlsx` 的 Card 管理卡牌类型、标签、基础属性、人物编号和卡面
+  - `InnWorld.xlsx` 的 District 和 Site 管理地区、建筑、一次性事件与常驻家具格
+  - `InnAction.xlsx` 的 Action 和 Slot 管理时长、投入条件、卡牌去向、结算顺序和对话入口
+  - `InnEffect.xlsx` 的 Effect、Modifier 和 CardTrigger 管理结算效果、数值修正与卡牌触发，后两者通过 CardId 指向卡牌
+  - `InnStory.xlsx` 的 Character、Dialogue 和 Reply 管理具名人物的来访概率、台词与答复，Character.Id 对应 Card.CharacterId
+- 表中类型、属性和卡牌去向填写 `Base/Defines/InnTypes.xml` 中的中文别名，保留枚举编号。槽位与规则的 `Role`、卡牌与槽位的标签按中文原文匹配，常驻家具使用“家具”，检查点统计“口粮”
 - 项目已接入 Luban
 - 关键位置:
   - `Packages/cn.etetet.yiuiluban`
@@ -243,6 +252,7 @@
   - 手写 `*ComponentSystem.cs`
 - `YIUIGen` 目录视为生成代码区
 - 正常业务逻辑写在 `YIUISystem`
+- YIUI 组件通过 `self.UIBase.OwnerGameObject` 获取预制体根节点，根节点上的 `GameObjectEntityRef` 也从这里绑定。只有操作特定控件时才用 `u_ComXxx`
 - 不要手改生成文件，除非你在修生成器本身
 - 改 prefab 结构、绑定名、资源后通常需要重新生成
 
@@ -315,6 +325,7 @@
 
 ### 注释规范
 
+- `Model` 和 `ModelView` 中手写的 Entity、Component 数据字段和属性用简短的 XML 注释说明用途，必要时注明编号含义、集合键值或特殊状态，中文末尾不加句号
 - C# 新增或改动的函数，按项目规范补充 XML 注释，优先使用 `/// <summary>`。
 - 该要求同时适用于 `private`/局部职责 helper、重构时新拆出的承接函数、以及容易被误判为“实现细节”的桥接入口；不要只给 `public` 方法补注释。
 - 如果一个函数是在本次改动中新增，或本次改动显著改变了它的职责/行为边界，则视为“需要补注释”，不能因为文件里已有旧代码风格而跳过。

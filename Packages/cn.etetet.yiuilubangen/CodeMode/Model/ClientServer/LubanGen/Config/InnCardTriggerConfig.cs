@@ -18,6 +18,7 @@ namespace ET
         public InnCardTriggerConfig(ByteBuf _buf) 
         {
             Id = _buf.ReadInt();
+            CardId = _buf.ReadInt();
             ActionId = _buf.ReadInt();
             Role = _buf.ReadString();
             {int __n0 = _buf.ReadSize(); Effects = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Effects[__index0] = __e0;}}
@@ -31,19 +32,23 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 触发规则的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 适用行动
+        /// 触发额外效果的卡牌 ID
+        /// </summary>
+        public readonly int CardId;
+        /// <summary>
+        /// 允许触发的行动 ID
         /// </summary>
         public readonly int ActionId;
         /// <summary>
-        /// 投入身份
+        /// 投入身份，须与槽位身份相同
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// 附加效果
+        /// 触发时按顺序追加的效果 ID
         /// </summary>
         public readonly int[] Effects;
     
@@ -59,6 +64,7 @@ namespace ET
         {
             return "{ "
             + "Id:" + Id + ","
+            + "CardId:" + CardId + ","
             + "ActionId:" + ActionId + ","
             + "Role:" + Role + ","
             + "Effects:" + Luban.StringUtil.CollectionToString(Effects) + ","

@@ -1,8 +1,9 @@
 [
   {
     "Id": 1,
+    "CardId": 106,
     "ActionId": 4,
-    "Role": "Participant",
+    "Role": "参与者",
     "Effects": [
       13
     ]

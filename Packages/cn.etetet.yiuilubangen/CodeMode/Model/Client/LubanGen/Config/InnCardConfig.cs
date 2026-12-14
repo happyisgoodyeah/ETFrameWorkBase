@@ -23,9 +23,6 @@ namespace ET
             {int __n0 = _buf.ReadSize(); Tags = new string[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { string __e0;__e0 = _buf.ReadString(); Tags[__index0] = __e0;}}
             {int __n0 = _buf.ReadSize(); Attributes = new InnAttributeValue[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { InnAttributeValue __e0;__e0 = global::ET.InnAttributeValue.DeserializeInnAttributeValue(_buf); Attributes[__index0] = __e0;}}
             CharacterId = _buf.ReadInt();
-            {int __n0 = _buf.ReadSize(); Modifiers = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Modifiers[__index0] = __e0;}}
-            VisitChance = _buf.ReadInt();
-            {int __n0 = _buf.ReadSize(); Triggers = new int[__n0];for(var __index0 = 0 ; __index0 < __n0 ; __index0++) { int __e0;__e0 = _buf.ReadInt(); Triggers[__index0] = __e0;}}
             ArtCell = _buf.ReadInt();
 
             EndInit();
@@ -37,43 +34,31 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 卡牌模板的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 名称
+        /// 卡面显示的名称
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// 类型
+        /// 卡牌类型，决定能放入哪类槽位
         /// </summary>
         public readonly InnCardKind Kind;
         /// <summary>
-        /// 标签
+        /// 卡牌标签，供槽位和检查点匹配
         /// </summary>
         public readonly string[] Tags;
         /// <summary>
-        /// 初始属性（属性:数值）
+        /// 初始属性及数值，如供电:2
         /// </summary>
         public readonly InnAttributeValue[] Attributes;
         /// <summary>
-        /// 人物档案ID
+        /// 关联的人物档案 ID，0 表示无档案
         /// </summary>
         public readonly int CharacterId;
         /// <summary>
-        /// 修正ID列表
-        /// </summary>
-        public readonly int[] Modifiers;
-        /// <summary>
-        /// 来访百分比
-        /// </summary>
-        public readonly int VisitChance;
-        /// <summary>
-        /// 以此牌完成行动的额外效果
-        /// </summary>
-        public readonly int[] Triggers;
-        /// <summary>
-        /// 卡面图集格号（从 1 开始，0 用类型图标）
+        /// 卡面图集格号从 1 起，0 显示类型文字
         /// </summary>
         public readonly int ArtCell;
     
@@ -95,9 +80,6 @@ namespace ET
             + "Tags:" + Luban.StringUtil.CollectionToString(Tags) + ","
             + "Attributes:" + Luban.StringUtil.CollectionToString(Attributes) + ","
             + "CharacterId:" + CharacterId + ","
-            + "Modifiers:" + Luban.StringUtil.CollectionToString(Modifiers) + ","
-            + "VisitChance:" + VisitChance + ","
-            + "Triggers:" + Luban.StringUtil.CollectionToString(Triggers) + ","
             + "ArtCell:" + ArtCell + ","
             + "}";
         }

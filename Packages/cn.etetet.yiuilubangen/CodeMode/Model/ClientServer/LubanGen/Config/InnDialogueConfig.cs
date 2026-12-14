@@ -31,19 +31,19 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 对话的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 说话人槽
+        /// 放入说话人的必填人物槽 ID
         /// </summary>
         public readonly int SpeakerSlot;
         /// <summary>
-        /// 台词
+        /// 说话人入槽后显示的台词
         /// </summary>
         public readonly string Line;
         /// <summary>
-        /// 答复选项
+        /// 按显示顺序填答复 ID
         /// </summary>
         public readonly int[] Replies;
     

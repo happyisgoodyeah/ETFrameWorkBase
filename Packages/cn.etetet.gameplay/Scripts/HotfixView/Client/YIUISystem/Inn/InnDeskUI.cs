@@ -10,6 +10,14 @@ namespace ET.Client
     [FriendOf(typeof(YIUIChild))]
     internal static class InnDeskUI
     {
+        /// <summary>从已确认交互图层的命中节点读取绑定实体，预制体绑定错误时报告对象与预期类型</summary>
+        internal static T BoundView<T>(GameObject target) where T : Entity
+        {
+            if (!target.TryGetComponent<GameObjectEntityRef>(out var link) || link.Entity is not T view)
+                throw new InvalidOperationException($"交互对象 {target.name} 未绑定有效的 {typeof(T).Name}");
+            return view;
+        }
+
         /// <summary>取得预制体根节点以设置实例位置</summary>
         internal static RectTransform RootRect(Entity view) => view.GetParent<YIUIChild>().OwnerRectTransform;
 
@@ -81,24 +89,6 @@ namespace ET.Client
             item.u_ComPlate.color = selected ? new Color32(150, 78, 55, 255) : new Color32(38, 78, 71, 255);
             Click(item.u_ComPick, choose);
         }
-
-        /// <summary>将卡牌标签或投入身份显示为中文</summary>
-        internal static string Term(string key) => key switch
-        {
-            "Guest" => "旅客",
-            "Food" => "口粮",
-            "Worker" => "伙计",
-            "Known" => "熟人",
-            "Battery" => "蓄电池",
-            "Meal" => "餐食",
-            "Explorer" => "探索者",
-            "Participant" => "参与者",
-            "Visitor" => "来访者",
-            "Device" => "待修电池",
-            "Mechanic" => "检修员",
-            "Grid" => "供电电池",
-            _ => key
-        };
 
         /// <summary>显示槽位和卡牌共同使用的属性名称</summary>
         internal static string Attribute(InnAttribute key) => key switch

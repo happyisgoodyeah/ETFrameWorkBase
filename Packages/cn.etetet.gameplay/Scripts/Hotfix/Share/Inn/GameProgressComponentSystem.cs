@@ -11,7 +11,7 @@ namespace ET
     [FriendOf(typeof(ActiveActionComponent))]
     public static partial class GameProgressComponentSystem
     {
-        /// <summary>在空存档中创建经营局并进入第一个操作回合</summary>
+        /// <summary>按剧本创建地区与资源，交由首回合统一发牌</summary>
         [EntitySystem]
         private static void Awake(this GameProgressComponent self, int scenarioId, uint seed)
         {
@@ -27,10 +27,6 @@ namespace ET
             resources.Balances.Add(InnResource.Power, scenario.StartPower);
             resources.Balances.Add(InnResource.Coin, 0);
             InnWorldHelper.Discover(self, scenario.DistrictId);
-            foreach (int cardId in scenario.StartCards)
-            {
-                InnWorldHelper.GiveCard(self, cardId);
-            }
             InnWorldHelper.BeginTurn(self);
         }
 
@@ -150,7 +146,7 @@ namespace ET
             }
         }
 
-        /// <summary>按本回合结算后的余额和仍在手中的口粮判断风暴检查点</summary>
+        /// <summary>按结算后的电量与手牌中的口粮标签判断风暴检查点</summary>
         private static InnTurnPhase CheckObjectives(GameProgressComponent game)
         {
             var scenario = InnScenarioConfigCategory.Instance.DataMap[game.ScenarioId];
@@ -164,7 +160,7 @@ namespace ET
                 }
                 var resources = game.GetComponent<ResourceComponent>();
                 int food = InnWorldHelper.Hand(game).FindAll(card =>
-                    Array.IndexOf(InnCardConfigCategory.Instance.DataMap[card.ConfigId].Tags, "Food") >= 0).Count;
+                    Array.IndexOf(InnCardConfigCategory.Instance.DataMap[card.ConfigId].Tags, InnConfigHelper.FoodTag) >= 0).Count;
                 if (resources.Balances[InnResource.Power] < check.Power || food < check.FoodCount)
                 {
                     return InnTurnPhase.Lost;

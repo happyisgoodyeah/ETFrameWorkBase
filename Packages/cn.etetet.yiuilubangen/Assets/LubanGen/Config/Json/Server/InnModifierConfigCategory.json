@@ -1,29 +1,33 @@
 [
   {
     "Id": 1,
+    "CardId": 104,
     "ActionId": 1,
-    "Role": "Furniture",
+    "Role": "家具",
     "EffectId": 1,
     "Delta": 2
   },
   {
     "Id": 2,
+    "CardId": 105,
     "ActionId": 1,
-    "Role": "Furniture",
+    "Role": "家具",
     "EffectId": 1,
     "Delta": -1
   },
   {
     "Id": 3,
+    "CardId": 106,
     "ActionId": 1,
-    "Role": "Guest",
+    "Role": "旅客",
     "EffectId": 1,
     "Delta": 3
   },
   {
     "Id": 4,
+    "CardId": 106,
     "ActionId": 4,
-    "Role": "Participant",
+    "Role": "参与者",
     "EffectId": 6,
     "Delta": 2
   }

@@ -31,19 +31,19 @@ namespace ET
         }
 
         /// <summary>
-        /// 编号
+        /// 答复的唯一编号
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// 选项
+        /// 玩家可选的答复文字
         /// </summary>
         public readonly string Label;
         /// <summary>
-        /// 回信
+        /// 行动结算时写入日志的回应
         /// </summary>
         public readonly string Response;
         /// <summary>
-        /// 追加结算效果
+        /// 选中后按顺序追加的效果 ID
         /// </summary>
         public readonly int[] Effects;
     
