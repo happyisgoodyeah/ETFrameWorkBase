@@ -13,15 +13,20 @@ namespace ET.Client
         [EntitySystem]
         private static void YIUIInitialize(this InnSlotItemComponent self)
         {
-            RootRect(self).GetComponent<GameObjectEntityRef>().Entity = self;
+            self.UIBase.OwnerGameObject.GetComponent<GameObjectEntityRef>().Entity = self;
         }
 
-        /// <summary>回收槽位时释放滚动与点选监听</summary>
+        /// <summary>回收槽位时释放滚动监听</summary>
         [EntitySystem]
         private static void Destroy(this InnSlotItemComponent self)
         {
             if (self.u_ComPointer != null) self.u_ComPointer.triggers.Clear();
-            if (self.u_ComPick != null) self.u_ComPick.onClick.RemoveAllListeners();
+        }
+
+        /// <summary>将点击和拖放统一转为槽位请求，交给展示槽位的界面处理</summary>
+        internal static void ChangeCard(this InnSlotItemComponent self, long cardId)
+        {
+            EventSystem.Instance.Publish(self.Scene(), new InnSlotChangeRequested { Slot = self, CardId = cardId });
         }
 
         /// <summary>按当前槽位状态显示要求或占用卡，行动、事件与家具共用同一预制体</summary>
@@ -45,8 +50,8 @@ namespace ET.Client
                 Stretch(RootRect(view));
                 ApplyFont(RootRect(view), font);
             }
-            view.ShowCard(card, false, !locked, self);
-            Pointer(view.u_ComPointer, EventTriggerType.Scroll, scroll.OnScroll);
+            // 槽内卡面只负责显示，空槽和已放牌的槽位始终由同一个根节点接收输入
+            view.ShowCard(card, false, false, self);
         }
 
         #region YIUIEvent开始

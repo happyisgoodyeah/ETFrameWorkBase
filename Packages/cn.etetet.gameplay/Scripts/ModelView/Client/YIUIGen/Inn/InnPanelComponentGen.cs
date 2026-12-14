@@ -29,10 +29,6 @@ namespace ET.Client
         public UnityEngine.UI.Text u_ComCoin;
         public UnityEngine.UI.Text u_ComPower;
         public UnityEngine.UI.Button u_ComJournal;
-        public UnityEngine.UI.Text u_ComHandCount;
-        public UnityEngine.UI.Button u_ComPrev;
-        public UnityEngine.UI.Button u_ComNext;
-        public UnityEngine.UI.ScrollRect u_ComHandScroll;
         public UnityEngine.UI.Button u_ComAdvance;
         public UnityEngine.UI.Text u_ComAdvanceTitle;
         public UnityEngine.UI.Button u_ComSave;
@@ -45,7 +41,6 @@ namespace ET.Client
         public UnityEngine.UI.Button u_ComListClose;
         public UnityEngine.UI.ScrollRect u_ComEntriesScroll;
         public UnityEngine.UI.Text u_ComJournalText;
-        public UnityEngine.RectTransform u_ComDragLayer;
 
     }
 }

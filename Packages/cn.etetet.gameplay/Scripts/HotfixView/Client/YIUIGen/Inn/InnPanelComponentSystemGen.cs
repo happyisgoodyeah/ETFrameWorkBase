@@ -43,10 +43,6 @@ namespace ET.Client
             self.u_ComCoin = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Text>("u_ComCoin");
             self.u_ComPower = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Text>("u_ComPower");
             self.u_ComJournal = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComJournal");
-            self.u_ComHandCount = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Text>("u_ComHandCount");
-            self.u_ComPrev = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComPrev");
-            self.u_ComNext = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComNext");
-            self.u_ComHandScroll = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.ScrollRect>("u_ComHandScroll");
             self.u_ComAdvance = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComAdvance");
             self.u_ComAdvanceTitle = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Text>("u_ComAdvanceTitle");
             self.u_ComSave = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComSave");
@@ -59,7 +55,6 @@ namespace ET.Client
             self.u_ComListClose = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComListClose");
             self.u_ComEntriesScroll = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.ScrollRect>("u_ComEntriesScroll");
             self.u_ComJournalText = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Text>("u_ComJournalText");
-            self.u_ComDragLayer = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComDragLayer");
 
         }
     }

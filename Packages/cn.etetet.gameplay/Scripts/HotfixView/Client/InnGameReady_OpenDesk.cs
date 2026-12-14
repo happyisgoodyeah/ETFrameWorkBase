@@ -3,14 +3,20 @@ namespace ET.Client
     [Event(SceneType.Game)]
     public sealed class InnGameReady_OpenDesk : AEvent<Scene, InnGameReady>
     {
-        /// <summary>加载经营桌面并绑定已恢复的游戏局</summary>
+        /// <summary>先绑定常驻手牌层，再打开可切换的经营桌面</summary>
         protected override async ETTask Run(Scene root, InnGameReady args)
         {
-            var panel = await root.YIUIRoot().OpenPanelAsync<InnPanelComponent>();
+            EntityRef<Scene> rootRef = root;
+            var hand = root.YIUIMgr().GetPanel<InnHandPanelComponent>() ??
+                await root.YIUIRoot().OpenPanelAsync<InnHandPanelComponent>();
+            root = rootRef;
             GameProgressComponent game = args.Game;
-            if (game == null) return;
+            if (root == null || game == null) return;
+            if (hand == null) throw new System.InvalidOperationException("常驻手牌界面加载失败");
+            hand.BindGame(game);
+
+            var panel = await root.YIUIRoot().OpenPanelAsync<InnPanelComponent>();
             if (panel == null) throw new System.InvalidOperationException("旅馆经营面板加载失败");
-            panel.ShowGame(game);
             Log.Info("旅馆经营界面已打开");
         }
     }

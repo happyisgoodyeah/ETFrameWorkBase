@@ -10,6 +10,14 @@ namespace ET.Client
     [FriendOf(typeof(YIUIChild))]
     internal static class InnDeskUI
     {
+        /// <summary>从已确认交互图层的命中节点读取绑定实体，预制体绑定错误时报告对象与预期类型</summary>
+        internal static T BoundView<T>(GameObject target) where T : Entity
+        {
+            if (!target.TryGetComponent<GameObjectEntityRef>(out var link) || link.Entity is not T view)
+                throw new InvalidOperationException($"交互对象 {target.name} 未绑定有效的 {typeof(T).Name}");
+            return view;
+        }
+
         /// <summary>取得预制体根节点以设置实例位置</summary>
         internal static RectTransform RootRect(Entity view) => view.GetParent<YIUIChild>().OwnerRectTransform;
 

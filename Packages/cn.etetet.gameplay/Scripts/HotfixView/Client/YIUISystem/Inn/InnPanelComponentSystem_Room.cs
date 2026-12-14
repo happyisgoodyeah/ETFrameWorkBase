@@ -72,7 +72,7 @@ namespace ET.Client
                         RootRect(item).SetAsLastSibling();
                         Place(item, InnReplyConfigCategory.Instance.DataMap[replyId].Label, active.ReplyId == replyId, () =>
                         {
-                            if (!self.Busy && site.TryChooseReply(replyId)) Refresh(self);
+                            if (!self.Hand.Entity.Busy && site.TryChooseReply(replyId)) Refresh(self);
                         });
                         item.u_ComPick.interactable = !locked && game.Phase == InnTurnPhase.Planning;
                     }
@@ -99,13 +99,13 @@ namespace ET.Client
             room.u_ComConfirmTitle.text = locked ? "执行中" : "确认" + rule.Name;
             Click(room.u_ComConfirm, () =>
             {
-                if (self.Busy) return;
+                if (self.Hand.Entity.Busy) return;
                 self.u_ComNotice.text = site.TryConfirm() ? "行动已确认，投入卡将保留到结算。" : "请检查必填槽与交谈选项。";
                 Refresh(self);
             });
         }
 
-        /// <summary>给公共槽位绑定场所和槽号，复用时同步更换目标</summary>
+        /// <summary>复用槽位时更新场所、槽号和允许拖出取回的房间区域</summary>
         private static void ShowSlot(InnPanelComponent self, InnRoomPopupComponent room, ActionSite site, int index, int key, bool furniture,
             long occupant, string role, string requirement, bool locked)
         {
@@ -114,21 +114,36 @@ namespace ET.Client
             slot.Site = site;
             slot.Key = key;
             slot.IsFurniture = furniture;
-            var card = occupant == 0 ? null : self.Game.Entity.GetComponent<CardCollectionComponent>().GetChild<Card>(occupant);
+            slot.ReturnArea = room.UIBase.OwnerRectTransform;
+            var card = occupant == 0 ? null : self.Hand.Entity.Game.Entity.GetComponent<CardCollectionComponent>().GetChild<Card>(occupant);
             slot.ShowSlot(role, requirement, card, locked, room.u_ComSlotsScroll, self.Font);
-            Click(slot.u_ComPick, () => ChangeSlot(self, slot, self.SelectedCardId));
         }
 
         /// <summary>点选与拖放共用一次提交，卡牌编号为零时取回槽内卡牌</summary>
-        private static void ChangeSlot(InnPanelComponent self, InnSlotItemComponent slot, long cardId)
+        internal static void ChangeSlot(this InnPanelComponent self, InnSlotItemComponent slot, long cardId)
         {
-            if (self.Busy) return;
+            var hand = self.Hand.Entity;
+            if (hand.Busy) return;
             var site = slot.Site.Entity;
             bool ok = slot.IsFurniture ? site.TrySetFurniture(slot.Key, cardId) :
                 cardId == 0 ? site.TryWithdraw(slot.Key) : site.TryPlace(slot.Key, cardId);
-            if (ok) self.SelectedCardId = 0;
+            if (ok) hand.RefreshHand();
             self.u_ComNotice.text = ok ? (cardId == 0 ? "已收回手牌。" : "已放入。") : "请检查卡牌类型、属性和槽位锁定状态。";
             Refresh(self);
+        }
+    }
+
+    [Event(SceneType.Game)]
+    public sealed class InnSlotChangeRequested_ChangeRoom : AEvent<Scene, InnSlotChangeRequested>
+    {
+        /// <summary>仅接收当前经营界面所属槽位的请求</summary>
+        protected override async ETTask Run(Scene scene, InnSlotChangeRequested args)
+        {
+            var panel = scene.YIUIMgr().GetPanel<InnPanelComponent>();
+            var slot = args.Slot.Entity;
+            if (panel != null && RootRect(slot).IsChildOf(RootRect(panel)))
+                panel.ChangeSlot(slot, args.CardId);
+            await ETTask.CompletedTask;
         }
     }
 }

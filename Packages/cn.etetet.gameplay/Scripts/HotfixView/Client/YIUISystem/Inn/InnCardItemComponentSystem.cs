@@ -12,7 +12,7 @@ namespace ET.Client
         [EntitySystem]
         private static void YIUIInitialize(this InnCardItemComponent self)
         {
-            self.u_ComFrame.GetComponent<GameObjectEntityRef>().Entity = self;
+            self.UIBase.OwnerGameObject.GetComponent<GameObjectEntityRef>().Entity = self;
         }
 
         /// <summary>释放托管的交互监听</summary>
@@ -52,10 +52,16 @@ namespace ET.Client
                 badge = power != 0 ? power.ToString() : repair != 0 ? repair.ToString() : kind;
             }
             self.u_ComBadge.text = badge;
-            self.u_ComFrame.color = selected ? new Color32(202, 108, 57, 255) : new Color32(51, 87, 68, 255);
+            self.SetSelected(selected);
             self.u_ComGroup.blocksRaycasts = interactive;
             self.u_ComGroup.interactable = interactive;
             self.u_ComPointer.triggers.Clear();
+        }
+
+        /// <summary>只更新卡框高亮，保留卡牌绑定和滚动监听</summary>
+        internal static void SetSelected(this InnCardItemComponent self, bool selected)
+        {
+            self.u_ComFrame.color = selected ? new Color32(202, 108, 57, 255) : new Color32(51, 87, 68, 255);
         }
 
         /// <summary>展示手牌属性与结算规则中关联的修正和触发效果</summary>
