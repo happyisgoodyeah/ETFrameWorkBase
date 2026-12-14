@@ -8,6 +8,7 @@ namespace ET
     [ComponentOf(typeof(ActionSite))]
     public sealed class FurnitureComponent : Entity, IAwake, ISerializeToEntity
     {
+        /// <summary>从零开始的家具格下标到家具卡实例 ID 的映射</summary>
         [BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
         public Dictionary<int, long> Cards { get; set; } = new();
     }

@@ -10,8 +10,11 @@ namespace ET
     {
         /// <summary>零表示尚未确认，正数表示到期回合</summary>
         public int DueTurn { get; set; }
+
+        /// <summary>选中的对话答复编号，零表示尚未选择</summary>
         public int ReplyId { get; set; }
 
+        /// <summary>行动槽配置编号到已投入卡牌实例 ID 的映射</summary>
         [BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
         public Dictionary<int, long> Cards { get; set; } = new();
 

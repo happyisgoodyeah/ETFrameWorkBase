@@ -8,6 +8,7 @@ namespace ET
     [ComponentOf(typeof(GameProgressComponent))]
     public sealed class ResourceComponent : Entity, IAwake, ISerializeToEntity
     {
+        /// <summary>各类资源当前可用的数量</summary>
         [BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
         public Dictionary<InnResource, int> Balances { get; set; } = new();
     }

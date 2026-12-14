@@ -6,9 +6,16 @@ namespace ET
     [EnableClass]
     public sealed class InnSettlementEffect
     {
+        /// <summary>原始效果配置编号</summary>
         public int EffectId { get; private set; }
+
+        /// <summary>决定目标含义和结算方式的效果类型</summary>
         public InnEffectKind Kind { get; private set; }
+
+        /// <summary>按效果类型解释的目标编号或属性键</summary>
         public int Target { get; private set; }
+
+        /// <summary>确认时计入修正后的数量或变化值</summary>
         public int Amount { get; private set; }
 
         /// <summary>卡牌属性效果所指向的实例</summary>

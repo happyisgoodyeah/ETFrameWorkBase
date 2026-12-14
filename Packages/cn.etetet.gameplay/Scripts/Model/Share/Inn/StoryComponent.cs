@@ -6,6 +6,7 @@ namespace ET
     [ComponentOf(typeof(GameProgressComponent))]
     public sealed class StoryComponent : Entity, IAwake, ISerializeToEntity
     {
+        /// <summary>按发生顺序记录的经营日志</summary>
         public List<string> Journal { get; set; } = new();
     }
 }
